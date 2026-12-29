@@ -1,0 +1,418 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Benefits from "../components/Benefits.astro";
+import Icon from "../components/Icon.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+
+const simpleCards = [
+  {
+    icon: "search",
+    title: "SEO on page básico",
+    text: "Ayuda a que las personas encuentren tu negocio mediante búsquedas en Google o por IA.",
+  },
+  {
+    icon: "layout",
+    title: "Contenido",
+    text: "Portada, presentación, áreas de práctica, experiencia, equipo, mensaje de cierre y pie de página.",
+  },
+  {
+    icon: "mail",
+    title: "Formas de contacto",
+    text: "Formulario (hacia Gmail o WhatsApp) y/o botón flotante de WhatsApp.",
+  },
+];
+
+const completeCards = [
+  {
+    icon: "search",
+    title: "SEO on page + local con keywords (más avanzado)",
+    text: "Incluye el SEO on page básico con adaptación a las búsquedas específicas sobre tu negocio.",
+  },
+  {
+    icon: "layout",
+    title: "Contenido",
+    text: "Portada, presentación, áreas de práctica, experiencia, diferenciales (qué te diferencia de la competencia), proceso de trabajo, equipo, reseñas de Google, cierre y pie de página.",
+  },
+  {
+    icon: "mail",
+    title: "Formas de contacto",
+    text: "Formulario (hacia Gmail o WhatsApp) y/o botón flotante de WhatsApp.",
+  },
+  {
+    icon: "tag",
+    title: "Contenido extra",
+    text: "Páginas extra para tus áreas de especialización (/derecho-penal, /derecho-de-familia, etc.), cada una con sus servicios puntuales.",
+  },
+];
+
+const extras = [
+  {
+    title: "Configuración de GBP (Google Business Profile)",
+    text: "Tu perfil de Google Maps puede ser la puerta de un cliente hacia tu negocio. Por eso hay que modificarlo de manera tal que, si alguien te busca por ese medio, pueda entender quién sos, qué hacés, tus horarios y cómo contactarte.",
+  },
+  {
+    title: "Mantenimiento mensual",
+    text: "Revisiones, mejoras de seguridad (en caso de ser necesario) y actualizaciones técnicas.",
+  },
+];
+
+const faqs = [
+  {
+    label: "¿Cómo sé si necesito una pagina web?",
+    description:
+      "Si tus clientes buscan tu negocio en Google por medio de tu empresa, nombre o servicio o te piden un link para ver información de tu negocio, la necesitás. Una web propia te da presencia profesional y un lugar donde mostrar qué hacés y cómo contactarte.",
+  },
+  {
+    label: "¿Qué beneficios tengo con una pagina web?",
+    description:
+      "Además de los mencionados más arriba, con un sitio web generás confianza, aparecés cuando te buscan y podés recibir consultas a cualquier hora, transmitís autoridad y es una herramienta que te diferencia de tu competencia, los cuales podrían no tener una.",
+  },
+  {
+    label: "¿Cuánto cuesta una página web?",
+    description:
+      "El costo varía según lo que tu negocio necesite: no cuesta lo mismo una página simple que un sitio completo con secciones extra. Sin embargo, es una herramienta poderosa que no necesita de un presupuesto muy alto en la gran mayoría de casos.",
+  },
+  {
+    label: "¿Cuánto tiempo lleva el desarrollo de principio a fin?",
+    description:
+      "Una página web simple podría llevar hasta una o dos semanas, mientras que un sitio completo un poco más, según la cantidad de contenido. Los plazos se definen al inicio y los vas siguiendo en cada etapa.",
+  },
+  {
+    label: "Si puedo hacer paginas web con IA, ¿de qué me sirve pagar por una?",
+    description:
+      "Hoy en día cualquiera puede crear software con IA. Sin embargo, la IA no entiende acerca de tu negocio, lo que necesitás, los beneficios que estás perdiendo o el problema a resolver. Por eso, me encargo de recolectar todas tus necesidades para hacer el sitio web que necesitás, adaptado a lo que buscás.",
+  },
+  {
+    label: "¿Necesito entregar materiales para el inicio del desarrollo?",
+    description:
+      "No es obligatorio tener todo listo de entrada. Si ya tenés textos, fotos o logo los aprovecho; si no, te guío con lo que hace falta para armar cada sección.",
+  },
+  {
+    label: "¿El servicio incluye hosting?",
+    description:
+      "Si, tanto hosting como dominio está incluido en el desarrollo, en ambos servicios. Para este paso, voy a asesorarte sin costo para que puedas conectar el servicio al sitio web una vez desarrollado. El proveedor que utilizo es Hostinger.",
+  },
+];
+
+const primaryBtn =
+  "group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out";
+---
+
+<Layout
+  title="Desarrollo de landing pages | Servicios ofrecidos"
+  description="Elegí el servicio que más te convenga: desde una simple página donde captás la atención de tus clientes hasta un sitio web completo con todos tus servicios detallados."
+>
+  <Navbar />
+  <main id="contenido" class="focus:outline-none" tabindex="-1">
+    <section
+      class="relative flex min-h-svh overflow-clip bg-ink"
+      id="landing-inicio"
+      aria-labelledby="landing-hero-title"
+    >
+      <div
+        class="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div
+          class="absolute top-[clamp(-360px,-24vw,-150px)] right-[clamp(-340px,-20vw,-110px)] aspect-square w-[clamp(440px,64vw,940px)] animate-ember-breathe rounded-full bg-[radial-gradient(closest-side,rgba(245,160,82,0.68),rgba(229,72,63,0.36)_42%,rgba(229,72,63,0)_72%)] blur-[8px]"
+        >
+        </div>
+        <div
+          class="absolute bottom-[-34%] left-[-26%] aspect-square w-[clamp(340px,48vw,700px)] rounded-full bg-[radial-gradient(closest-side,rgba(201,40,43,0.3),rgba(125,22,24,0.12)_48%,rgba(125,22,24,0)_74%)] blur-[8px]"
+        >
+        </div>
+        <div
+          class="absolute top-0 bottom-0 left-1/2 w-[min(100%,calc(var(--container)+var(--gutter)*2))] -translate-x-1/2 opacity-65 [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_86%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_86%,transparent)] before:absolute before:inset-x-(--gutter) before:inset-y-0 before:border-r before:border-line before:bg-[linear-gradient(to_right,var(--line)_1px,transparent_1px)] before:content-[''] before:[background-size:calc(100%/4)_100%] lg:before:[background-size:calc(100%/12)_100%]"
+        >
+        </div>
+      </div>
+
+      <div
+        class="relative z-1 mx-auto flex justify-center min-h-svh w-full max-w-[calc(var(--container)+var(--gutter)*2)] flex-col gap-[clamp(2rem,5vh,3.5rem)] px-(--gutter) pt-[calc(var(--header-h)+clamp(2.25rem,6vh,4.25rem))] pb-[clamp(1.5rem,3.5vh,2.5rem)]"
+      >
+        <h1
+          class="max-w-full text-[clamp(2.9rem,12vw,4.6rem)] leading-[0.95] font-extralight tracking-[-0.04em] text-paper sm:text-[clamp(4rem,10.4vw,7.4rem)] lg:text-[clamp(4.2rem,9.6vw,7.6rem)] lg:leading-[0.92]"
+          id="landing-hero-title"
+        >
+          <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+            ><span
+              class="inline-block animate-hero-rise uppercase [animation-delay:80ms]"
+              >Páginas web</span
+            ></span
+          >
+          <span
+            class="block overflow-hidden pb-[0.2em] -mb-[0.2em] lg:pl-[0.55em]"
+            ><span
+              class="inline-block animate-hero-rise font-serif font-medium italic tracking-[-0.025em] [animation-delay:200ms]"
+              >simples o completas,</span
+            ></span
+          >
+          <span
+            class="block overflow-hidden pb-[0.2em] -mb-[0.2em] lg:whitespace-nowrap"
+            ><span
+              class="inline-block animate-hero-rise [animation-delay:320ms]"
+              ><span class="uppercase">a tu</span>{" "}<em
+                class="font-serif font-medium tracking-[-0.025em] text-red italic"
+                >medida</em
+              ></span
+            ></span
+          >
+        </h1>
+
+        <div
+          class="mt-auto xl:mt-[8rem] flex flex-col gap-[1.35rem] lg:flex-row lg:items-end lg:justify-between lg:gap-10"
+        >
+          <div class="animate-hero-fade [animation-delay:550ms]">
+            <!-- REEMPLAZAR: descripción breve del hero (2 líneas) -->
+            <p
+              class="max-w-[46ch] text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.65] text-paper-soft text-pretty"
+            >
+              Elegí entre una página web simple o un sitio web completo. Dos
+              formas claras de tener tu negocio online y listo para recibir
+              clientes.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3 max-xs:flex-col max-xs:items-stretch">
+              <a
+                class="group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out max-xs:w-full"
+                href="/#contacto"
+                >Hablemos de tu proyecto<Icon
+                  name="arrow-up-right"
+                  class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                /></a
+              >
+              <a
+                class="group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-line-strong bg-transparent px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-paper transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:border-paper hover:bg-[rgba(244,239,232,0.06)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out max-xs:w-full"
+                href="#pagina-web-simple"
+                >Ver servicios<Icon
+                  name="arrow-right"
+                  class="group-hover/btn:translate-x-1"
+                /></a
+              >
+            </div>
+          </div>
+
+          <p
+            class="inline-flex animate-hero-fade items-center gap-[.6rem] self-start text-[.82rem] font-medium tracking-[.02em] text-muted text-pretty [animation-delay:700ms] lg:mr-[4.75rem] lg:flex-none lg:self-end lg:pb-2"
+          >
+            <span
+              class="relative size-[7px] flex-none rounded-full bg-red after:absolute after:-inset-1 after:animate-pulse-ring after:rounded-full after:border after:border-red after:opacity-0 after:content-['']"
+              aria-hidden="true"></span>Disponible para nuevos proyectos
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+      id="pagina-web-simple"
+      aria-labelledby="simple-title"
+    >
+      <div
+        class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+      >
+        <h2
+          class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+          id="simple-title"
+          data-reveal
+        >
+          <span class="block">Página web</span>
+          <span class="block font-serif font-medium text-red italic"
+            >simple.</span
+          >
+        </h2>
+        <p
+          class={`mt-6 max-w-[46ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty ${reveal}`}
+          data-reveal
+          style="--reveal-delay: 120ms"
+        >
+          Si estás buscando una opción económica y que impulse levemente tu presencia online, esta opción es para vos.
+        </p>
+
+        <ul
+          class="mt-10 grid grid-cols-1 border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3"
+          role="list"
+        >
+          {
+            simpleCards.map((card, index) => (
+              <li
+                class={`border-r border-b border-line p-[clamp(1.25rem,2.4vw,1.75rem)] ${reveal}`}
+                data-reveal
+                style={`--reveal-delay: ${index * 90}ms`}
+              >
+                <span class="inline-flex text-red">
+                  <Icon name={card.icon} size={28} />
+                </span>
+                <h3 class="mt-[1.1rem] text-[clamp(1.1rem,1.35vw,1.22rem)] leading-[1.3] font-medium tracking-[-.01em] text-paper">
+                  {card.title}
+                </h3>
+                <p class="mt-[.65rem] max-w-[42ch] text-[.95rem] leading-[1.68] text-muted text-pretty">
+                  {card.text}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class={`mt-10 ${reveal}`} data-reveal>
+          <a class={primaryBtn} href="/#contacto">
+            Hablemos de tu proyecto
+            <Icon
+              name="arrow-up-right"
+              class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+            />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+      id="sitio-web-completo"
+      aria-labelledby="completo-title"
+    >
+      <div
+        class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+      >
+        <span
+          class={`mb-5 inline-flex items-center gap-2 rounded-full border border-red/40 bg-[rgba(229,72,63,0.1)] px-4 py-1.5 text-[.72rem] font-semibold tracking-[.12em] text-red uppercase ${reveal}`}
+          data-reveal
+        >
+          <span class="size-1.5 rounded-full bg-red" aria-hidden="true"></span>
+          Recomendado
+        </span>
+        <h2
+          class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+          id="completo-title"
+          data-reveal
+        >
+          <span class="block">Sitio web</span>
+          <span class="block font-serif font-medium text-red italic"
+            >completo.</span
+          >
+        </h2>
+        <!-- REEMPLAZAR: descripción de Sitio web completo -->
+        <p
+          class={`mt-6 max-w-[46ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty ${reveal}`}
+          data-reveal
+          style="--reveal-delay: 120ms"
+        >
+          Reemplazar descripción.
+        </p>
+
+        <ul
+          class="mt-10 grid grid-cols-1 border-t border-l border-line sm:grid-cols-2"
+          role="list"
+        >
+          {
+            completeCards.map((card, index) => (
+              <li
+                class={`border-r border-b border-line p-[clamp(1.25rem,2.4vw,1.75rem)] ${reveal}`}
+                data-reveal
+                style={`--reveal-delay: ${index * 90}ms`}
+              >
+                <span class="inline-flex text-red">
+                  <Icon name={card.icon} size={28} />
+                </span>
+                <h3 class="mt-[1.1rem] text-[clamp(1.1rem,1.35vw,1.22rem)] leading-[1.3] font-medium tracking-[-.01em] text-paper">
+                  {card.title}
+                </h3>
+                <p class="mt-[.65rem] max-w-[42ch] text-[.95rem] leading-[1.68] text-muted text-pretty">
+                  {card.text}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <h3 class="mt-12 text-[.74rem] font-semibold tracking-[.12em] text-muted uppercase">
+          Microservicios extra 
+        </h3>
+        <small class="text-[.74rem] font-[300] tracking-[.05em] text-muted">(aplica para ambos servicios)</small>
+        <ul
+          class="mt-4 grid grid-cols-1 border-t border-line sm:grid-cols-2"
+          role="list"
+        >
+          {
+            extras.map((extra, index) => (
+              <li
+                class={`border-b border-line py-5 sm:odd:border-r sm:odd:pr-6 sm:even:pl-6 ${reveal}`}
+                data-reveal
+                style={`--reveal-delay: ${index * 90}ms`}
+              >
+                <h4 class="text-[1.05rem] leading-[1.35] font-medium tracking-[-.01em] text-paper">
+                  {extra.title}
+                </h4>
+                <p class="mt-[.45rem] max-w-[54ch] text-[.95rem] leading-[1.68] text-muted text-pretty">
+                  {extra.text}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class={`mt-10 ${reveal}`} data-reveal>
+          <a class={primaryBtn} href="/#contacto">
+            Hablemos de tu proyecto
+            <Icon
+              name="arrow-up-right"
+              class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+            />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <Benefits />
+
+    <section
+      class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+      id="faq"
+      aria-labelledby="faq-title"
+    >
+      <div
+        class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+      >
+        <h2
+          class={`mb-[clamp(2.75rem,5vw,4.25rem)] text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+          id="faq-title"
+          data-reveal
+        >
+          <span class="block">Preguntas</span>
+          <span class="block font-serif font-medium text-red italic"
+            >frecuentes.</span
+          >
+        </h2>
+
+        <ul class="border-t border-line" role="list">
+          {
+            faqs.map((faq, index) => (
+              <li
+                class={`border-b border-line ${reveal}`}
+                data-reveal
+                style={`--reveal-delay: ${index * 60}ms`}
+              >
+                <details class="group py-[1.35rem]">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-[clamp(1.02rem,1.35vw,1.2rem)] leading-[1.45] font-medium tracking-[-.01em] text-paper text-pretty [&::-webkit-details-marker]:hidden">
+                    <span>{faq.label}</span>
+                    <span
+                      class="flex-none text-red transition-transform duration-300 group-open:rotate-45"
+                      aria-hidden="true">+</span>
+                  </summary>
+                  <p class="mt-3 max-w-[60ch] text-[.95rem] leading-[1.68] text-muted text-pretty">
+                    {faq.description}
+                  </p>
+                </details>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

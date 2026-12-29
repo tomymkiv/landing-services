@@ -1,0 +1,84 @@
+---
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+
+const facts = [
+  { term: "Rol", detail: "Desarrollador web" },
+  { term: "Formación", detail: "Estudiante universitario avanzado" },
+  {
+    term: "Enfoque",
+    detail: "Sitios web personalizados, rápidos y optimizados para Google",
+  },
+];
+---
+
+<section
+  class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+  id="sobre-mi"
+  aria-labelledby="about-title"
+>
+  <div
+    class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+  >
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-x-8">
+      <div class={`lg:col-span-6 ${reveal}`} data-reveal>
+        <h2
+          class="text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance"
+          id="about-title"
+        >
+          <span class="block whitespace-nowrap">Hola, soy</span>
+          <span
+            class="block font-serif font-medium text-red italic whitespace-nowrap"
+            >Tomás Silvetti.</span
+          >
+        </h2>
+        <p
+          class="mt-[1.6rem] flex items-center gap-[.7rem] text-[.95rem] leading-[1.5] font-medium tracking-[.01em] text-paper-soft text-pretty before:h-px before:w-6 before:flex-none before:bg-red before:content-['']"
+        >
+          Desarrollador web y estudiante universitario
+        </p>
+      </div>
+
+      <div
+        class={`text-paper-soft leading-[1.75] lg:col-span-5 lg:col-start-8 lg:pt-[.6rem] ${reveal}`}
+        data-reveal
+        style="--reveal-delay: 120ms"
+      >
+        <p
+          class="mb-[1.35rem] text-[clamp(1.15rem,1.55vw,1.32rem)] leading-[1.5] font-normal tracking-[-.01em] text-paper text-pretty"
+        >
+          Ayudo a negocios, emprendedores y profesionales a tener una presencia
+          digital que esté a la altura de lo que hacen.
+        </p>
+        <p class="mt-[1.05rem] text-pretty">
+          Soy Tomás Silvetti, desarrollador web y estudiante universitario.
+          Diseño y desarrollo sitios claros, rápidos y pensados para que las
+          personas encuentren lo que buscan y confíen en lo que ofrecés.
+        </p>
+        <p class="mt-[1.05rem] text-pretty">
+          Sin plantillas genéricas ni vueltas: cada proyecto empieza por entender
+          tu negocio y termina con un sitio que realmente usás. Trabajo con
+          atención al detalle, comunicación directa y plazos claros.
+        </p>
+      </div>
+    </div>
+
+    <dl
+      class={`mt-[clamp(3rem,6vw,4.75rem)] grid border-t border-line lg:grid-cols-3 ${reveal}`}
+      data-reveal
+    >
+      {
+        facts.map((fact) => (
+          <div class="grid gap-[.4rem] border-b border-line py-5 lg:border-b-0 lg:border-l lg:border-line lg:px-8 lg:pt-6 lg:pb-[1.65rem] lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0">
+            <dt class="text-[.74rem] font-semibold tracking-[.12em] text-muted uppercase">
+              {fact.term}
+            </dt>
+            <dd class="text-base leading-[1.45] font-medium text-paper text-pretty">
+              {fact.detail}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

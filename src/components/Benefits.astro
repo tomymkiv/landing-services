@@ -1,0 +1,118 @@
+---
+import Icon from "./Icon.astro";
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+
+const cellPadding = {
+  col1: "sm:border-l-0 sm:pl-0 sm:pr-[clamp(1.25rem,3vw,2.25rem)]",
+  col2: "sm:border-l sm:pl-[clamp(1.25rem,3vw,2.25rem)] sm:pr-0",
+  lgCol1: "lg:border-l-0 lg:pl-0 lg:pr-[clamp(1.5rem,2.8vw,2.75rem)]",
+  lgCol2:
+    "lg:border-l lg:pl-[clamp(1.5rem,2.8vw,2.75rem)] lg:pr-[clamp(1.5rem,2.8vw,2.75rem)]",
+  lgCol3: "lg:border-l lg:pl-[clamp(1.5rem,2.8vw,2.75rem)] lg:pr-0",
+};
+
+const benefits = [
+  {
+    icon: "bolt",
+    title: "Velocidad",
+    text: "Velocidades de carga de < 2 segundos. Cada visita que no espera es una persona más que conoce lo que ofrecés.",
+    delay: 0,
+    cell: `${cellPadding.col1} ${cellPadding.lgCol1}`,
+  },
+  {
+    icon: "search",
+    title: "Presencia online",
+    text: "Hacé que te encuentren. Un sitio bien construido y optimizado para Google ayuda a que nuevos clientes te encuentren.",
+    delay: 90,
+    cell: `${cellPadding.col2} ${cellPadding.lgCol2}`,
+  },
+  {
+    icon: "layout",
+    title: "Información estructurada",
+    text: "Cada sección en su lugar. Tus servicios, experiencia, trayectoria y contacto se entienden de un vistazo, en cualquier pantalla.",
+    delay: 180,
+    cell: `${cellPadding.col1} ${cellPadding.lgCol3}`,
+  },
+  {
+    icon: "tag",
+    title: "Relación calidad-precio",
+    text: "Trabajo directo, sin intermediarios ni costos escondidos. Soluciones digitales que multiplican tus ingresos.",
+    delay: 0,
+    cell: `${cellPadding.col2} ${cellPadding.lgCol1}`,
+  },
+  {
+    icon: "devices",
+    title: "Acceso multiplataforma",
+    text: "Sea cual sea el dispositivo, se adapta perfectamente al que sea. ",
+    delay: 90,
+    cell: `${cellPadding.col1} ${cellPadding.lgCol2}`,
+  },
+  {
+    icon: "pulse",
+    title: "Disponibilidad alta",
+    text: "Tu sitio, siempre abierto. Una base técnica sólida y un buen alojamiento para que tus clientes entren cuando lo necesiten.",
+    delay: 180,
+    cell: `${cellPadding.col2} ${cellPadding.lgCol3}`,
+  },
+];
+---
+
+<section
+  class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+  id="beneficios"
+  aria-labelledby="benefits-title"
+>
+  <div
+    class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+  >
+    <div
+      class="mb-[clamp(2.75rem,5vw,4.25rem)] grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-x-[clamp(2rem,5vw,4rem)]"
+    >
+      <h2
+        class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+        id="benefits-title"
+        data-reveal
+      >
+        <span class="block">Beneficios de tener</span>
+        <span class="block font-serif font-medium text-red italic"
+          >un sitio web.</span
+        >
+      </h2>
+      <p
+        class={`max-w-[46ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty lg:justify-self-end lg:pb-[.4rem] ${reveal}`}
+        data-reveal
+        style="--reveal-delay: 120ms"
+      >
+        No es solo estar en internet: es entender cómo cada pieza ayuda a que
+        más personas te encuentren, confíen y te contacten.
+      </p>
+    </div>
+
+    <ul
+      class="grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-3"
+      role="list"
+    >
+      {
+        benefits.map((benefit) => (
+          <li
+            class={`group/benefit border-b border-line pt-[1.9rem] pb-[2.1rem] sm:pt-[2.1rem] sm:pb-10 lg:pt-10 lg:pb-[2.9rem] ${benefit.cell} ${reveal}`}
+            data-reveal
+            style={`--reveal-delay: ${benefit.delay}ms`}
+          >
+            <span class="inline-flex text-red transition-[translate_.45s_var(--ease-out),color_.45s_ease] group-hover/benefit:-translate-y-[3px] group-hover/benefit:text-ember">
+              <Icon name={benefit.icon} size={28} />
+            </span>
+            <h3 class="mt-[1.35rem] text-[clamp(1.1rem,1.35vw,1.22rem)] leading-[1.3] font-medium tracking-[-.01em] text-paper">
+              {benefit.title}
+            </h3>
+            <p class="mt-[.65rem] max-w-[36ch] text-[.95rem] leading-[1.68] text-muted text-pretty">
+              {benefit.text}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

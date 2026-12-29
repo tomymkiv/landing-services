@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T17:30:51.313Z",
+  "title": "Design System: Tomás Silvetti — Desarrollo web",
+  "extensions": {
+    "colorMeta": {
+      "crimson": {
+        "role": "primary",
+        "displayName": "Crimson",
+        "canonical": "#e5483f",
+        "tonalRamp": [
+          "oklch(16% 0.064 28)",
+          "oklch(28% 0.110 28)",
+          "oklch(40% 0.156 28)",
+          "oklch(52% 0.195 28)",
+          "oklch(63% 0.185 28)",
+          "oklch(74% 0.156 28)",
+          "oklch(84% 0.087 28)",
+          "oklch(94% 0.031 28)"
+        ]
+      },
+      "crimson-filled": {
+        "role": "primary",
+        "displayName": "Filled Crimson",
+        "canonical": "#c9282b",
+        "tonalRamp": [
+          "oklch(16% 0.065 26)",
+          "oklch(28% 0.111 26)",
+          "oklch(40% 0.157 26)",
+          "oklch(52% 0.196 26)",
+          "oklch(63% 0.186 26)",
+          "oklch(74% 0.157 26)",
+          "oklch(84% 0.088 26)",
+          "oklch(94% 0.031 26)"
+        ]
+      },
+      "crimson-filled-hover": {
+        "role": "primary",
+        "displayName": "Filled Crimson Hover",
+        "canonical": "#b32023",
+        "tonalRamp": [
+          "oklch(16% 0.064 26)",
+          "oklch(28% 0.109 26)",
+          "oklch(40% 0.155 26)",
+          "oklch(52% 0.182 26)",
+          "oklch(63% 0.173 26)",
+          "oklch(74% 0.155 26)",
+          "oklch(84% 0.087 26)",
+          "oklch(94% 0.030 26)"
+        ]
+      },
+      "crimson-deep": {
+        "role": "primary",
+        "displayName": "Deep Crimson",
+        "canonical": "#7d1618",
+        "tonalRamp": [
+          "oklch(16% 0.048 26)",
+          "oklch(28% 0.082 26)",
+          "oklch(40% 0.117 26)",
+          "oklch(52% 0.137 26)",
+          "oklch(63% 0.131 26)",
+          "oklch(74% 0.117 26)",
+          "oklch(84% 0.084 26)",
+          "oklch(94% 0.029 26)"
+        ]
+      },
+      "ember": {
+        "role": "secondary",
+        "displayName": "Ember",
+        "canonical": "#f2994a",
+        "tonalRamp": [
+          "oklch(16% 0.039 60)",
+          "oklch(28% 0.066 60)",
+          "oklch(40% 0.094 60)",
+          "oklch(52% 0.118 60)",
+          "oklch(63% 0.135 60)",
+          "oklch(74% 0.120 60)",
+          "oklch(84% 0.092 60)",
+          "oklch(94% 0.036 60)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0b0a0a",
+        "tonalRamp": [
+          "oklch(16% 0.001 17)",
+          "oklch(28% 0.002 17)",
+          "oklch(40% 0.003 17)",
+          "oklch(52% 0.004 17)",
+          "oklch(63% 0.004 17)",
+          "oklch(74% 0.003 17)",
+          "oklch(84% 0.003 17)",
+          "oklch(94% 0.001 17)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#121010",
+        "tonalRamp": [
+          "oklch(16% 0.001 17)",
+          "oklch(28% 0.002 17)",
+          "oklch(40% 0.003 17)",
+          "oklch(52% 0.004 17)",
+          "oklch(63% 0.004 17)",
+          "oklch(74% 0.003 17)",
+          "oklch(84% 0.003 17)",
+          "oklch(94% 0.001 17)"
+        ]
+      },
+      "ink-deep": {
+        "role": "neutral",
+        "displayName": "Footer Black",
+        "canonical": "#080707",
+        "tonalRamp": [
+          "oklch(16% 0.001 17)",
+          "oklch(28% 0.002 17)",
+          "oklch(40% 0.003 17)",
+          "oklch(52% 0.004 17)",
+          "oklch(63% 0.004 17)",
+          "oklch(74% 0.003 17)",
+          "oklch(84% 0.003 17)",
+          "oklch(94% 0.001 17)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f4efe8",
+        "tonalRamp": [
+          "oklch(16% 0.004 77)",
+          "oklch(28% 0.006 77)",
+          "oklch(40% 0.009 77)",
+          "oklch(52% 0.011 77)",
+          "oklch(63% 0.010 77)",
+          "oklch(74% 0.009 77)",
+          "oklch(84% 0.007 77)",
+          "oklch(94% 0.004 77)"
+        ]
+      },
+      "paper-soft": {
+        "role": "neutral",
+        "displayName": "Paper Soft",
+        "canonical": "#d6cec5",
+        "tonalRamp": [
+          "oklch(16% 0.005 71)",
+          "oklch(28% 0.009 71)",
+          "oklch(40% 0.013 71)",
+          "oklch(52% 0.015 71)",
+          "oklch(63% 0.014 71)",
+          "oklch(74% 0.013 71)",
+          "oklch(84% 0.010 71)",
+          "oklch(94% 0.005 71)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#a79f97",
+        "tonalRamp": [
+          "oklch(16% 0.005 68)",
+          "oklch(28% 0.009 68)",
+          "oklch(40% 0.013 68)",
+          "oklch(52% 0.015 68)",
+          "oklch(63% 0.014 68)",
+          "oklch(74% 0.013 68)",
+          "oklch(84% 0.010 68)",
+          "oklch(94% 0.005 68)"
+        ]
+      },
+      "on-crimson": {
+        "role": "neutral",
+        "displayName": "On-Crimson",
+        "canonical": "#fffaf5",
+        "tonalRamp": [
+          "oklch(16% 0.003 68)",
+          "oklch(28% 0.005 68)",
+          "oklch(40% 0.007 68)",
+          "oklch(52% 0.009 68)",
+          "oklch(63% 0.008 68)",
+          "oklch(74% 0.007 68)",
+          "oklch(84% 0.006 68)",
+          "oklch(94% 0.003 68)"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder",
+        "canonical": "#8e867f",
+        "tonalRamp": [
+          "oklch(16% 0.005 64)",
+          "oklch(28% 0.009 64)",
+          "oklch(40% 0.012 64)",
+          "oklch(52% 0.014 64)",
+          "oklch(63% 0.013 64)",
+          "oklch(74% 0.012 64)",
+          "oklch(84% 0.009 64)",
+          "oklch(94% 0.005 64)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "rgba(244, 239, 232, 0.12)",
+        "tonalRamp": [
+          "oklch(16% 0.001 17)",
+          "oklch(28% 0.002 17)",
+          "oklch(40% 0.003 17)",
+          "oklch(52% 0.004 17)",
+          "oklch(63% 0.004 17)",
+          "oklch(74% 0.003 17)",
+          "oklch(84% 0.003 17)",
+          "oklch(94% 0.001 17)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "rgba(244, 239, 232, 0.26)",
+        "tonalRamp": [
+          "oklch(16% 0.001 68)",
+          "oklch(28% 0.003 68)",
+          "oklch(40% 0.004 68)",
+          "oklch(52% 0.004 68)",
+          "oklch(63% 0.004 68)",
+          "oklch(74% 0.004 68)",
+          "oklch(84% 0.003 68)",
+          "oklch(94% 0.001 68)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline sans lines only (uppercase Manrope 200); steps up at 640px and 900px."
+      },
+      "accent-serif": {
+        "displayName": "Accent Serif (Italic)",
+        "purpose": "Playfair Display italic emphasis phrase inside headlines and titles; inherits the size of the line it sits in."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles (Manrope 300, sentence case) with a serif italic crimson last line."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Benefit, channel, fact and process-step headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "One-sentence section intro beside the headline, Muted, max 46ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy and secondary paragraphs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase metadata keys: fact terms, channel labels, footer column titles. Never decorative kickers."
+      },
+      "brand": {
+        "displayName": "Brand Wordmark",
+        "purpose": "Playfair Display italic 600 \"Tomás Silvetti.\" with a crimson full stop."
+      },
+      "numerals": {
+        "displayName": "Numerals",
+        "purpose": "Two-digit italic serif process step numbers, crimson."
+      }
+    },
+    "shadows": [
+      {
+        "name": "filled-control-drop-rest",
+        "value": "0 14px 28px -18px rgba(0, 0, 0, 0.85)",
+        "purpose": "Under the filled primary pill at rest; neutral black, negative spread."
+      },
+      {
+        "name": "filled-control-drop-hover",
+        "value": "0 18px 34px -18px rgba(0, 0, 0, 0.9)",
+        "purpose": "Under the filled primary pill on hover, paired with a 2px lift."
+      },
+      {
+        "name": "floating-action-drop",
+        "value": "0 16px 34px -14px rgba(0, 0, 0, 0.8)",
+        "purpose": "Under the 56px floating WhatsApp circle."
+      },
+      {
+        "name": "field-focus-halo",
+        "value": "0 0 0 3px rgba(229, 72, 63, 0.22)",
+        "purpose": "Around a focused input or textarea, on top of the crimson border."
+      },
+      {
+        "name": "cursor-dot-glow",
+        "value": "0 0 14px rgba(229, 72, 63, 0.9)",
+        "purpose": "The 6px custom cursor dot only; never copied onto buttons, text, cards or icons."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing curve for control states, reveals, hero rise and menu slide."
+      },
+      {
+        "name": "control-state",
+        "value": "0.35s",
+        "purpose": "Buttons and pills: background, border, color, shadow and transform."
+      },
+      {
+        "name": "soft-state",
+        "value": "0.3s ease",
+        "purpose": "Quiet color and border hovers (nav links, footer links, field borders, channel rows)."
+      },
+      {
+        "name": "header-ground",
+        "value": "0.4s ease",
+        "purpose": "Header background and bottom hairline when scroll passes 24px or the menu opens."
+      },
+      {
+        "name": "reveal",
+        "value": "transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms)",
+        "purpose": "Scroll reveal: 22px rise to rest; delays 0/90/120/200ms; active only under JavaScript."
+      },
+      {
+        "name": "hero-rise",
+        "value": "1.15s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "purpose": "Hero headline lines rise from translateY(112%) inside their mask; delays 80/200/320ms."
+      },
+      {
+        "name": "hero-fade",
+        "value": "0.9s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "purpose": "Hero description and actions (16px rise, 550ms delay) and status line (700ms delay)."
+      },
+      {
+        "name": "ember-breathe",
+        "value": "14s ease-in-out infinite alternate",
+        "purpose": "Hero ember bloom opacity 0.82 to 1 and scale 0.98 to 1.05."
+      },
+      {
+        "name": "pulse-ring",
+        "value": "2.8s ease-out infinite",
+        "purpose": "Availability dot ring: opacity 0.7 to 0 and scale 0.6 to 1.7."
+      },
+      {
+        "name": "cursor-ring-lag",
+        "value": "0.16 lerp per frame",
+        "purpose": "RequestAnimationFrame easing of the 36px cursor ring behind the 1:1 dot."
+      },
+      {
+        "name": "menu-stagger",
+        "value": "calc(0.06s + var(--i) * 0.045s)",
+        "purpose": "Mobile menu rows fade and rise in sequence over 0.45s."
+      },
+      {
+        "name": "whatsapp-entrance",
+        "value": "0.7s delay, 0.6s opacity / 0.45s transform",
+        "purpose": "Floating WhatsApp button fades and rises into place after load."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "520px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "md",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled crimson pill for forward actions (contact, send, start project); lifts 2px and nudges its arrow-up-right icon on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#contacto\">Hablemos de tu proyecto<svg class=\"ds-btn-primary__icon\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></a>",
+      "css": ".ds-btn-primary {\n  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;\n  min-height: 50px; padding: 0.8rem 1.55rem;\n  border: 1px solid transparent; border-radius: 999px;\n  background: #c9282b; color: #fffaf5;\n  font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif; font-size: 0.9rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.005em;\n  text-align: center; text-decoration: none; white-space: nowrap;\n  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.85);\n  transition: background-color 0.35s cubic-bezier(.16,1,.3,1), box-shadow 0.35s cubic-bezier(.16,1,.3,1), transform 0.35s cubic-bezier(.16,1,.3,1);\n}\n.ds-btn-primary__icon { flex: none; width: 1.05rem; height: 1.05rem; transition: transform 0.35s cubic-bezier(.16,1,.3,1); }\n.ds-btn-primary:hover { background: #b32023; box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.9); transform: translateY(-2px); }\n.ds-btn-primary:hover .ds-btn-primary__icon { transform: translate(2px, -2px); }\n.ds-btn-primary:active { transform: translateY(0); }\n.ds-btn-primary:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; }"
+    },
+    {
+      "name": "Ghost Pill Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined pill for secondary navigation (portfolio, back home); the border turns Paper and the arrow-right icon slides 4px on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"/portfolio/\">Ver portfolio<svg class=\"ds-btn-ghost__icon\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn-ghost {\n  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;\n  min-height: 50px; padding: 0.8rem 1.55rem;\n  border: 1px solid rgba(244, 239, 232, 0.26); border-radius: 999px;\n  background: transparent; color: #f4efe8;\n  font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif; font-size: 0.9rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.005em;\n  text-align: center; text-decoration: none; white-space: nowrap;\n  transition: background-color 0.35s cubic-bezier(.16,1,.3,1), border-color 0.35s cubic-bezier(.16,1,.3,1), transform 0.35s cubic-bezier(.16,1,.3,1);\n}\n.ds-btn-ghost__icon { flex: none; width: 1.05rem; height: 1.05rem; transition: transform 0.35s cubic-bezier(.16,1,.3,1); }\n.ds-btn-ghost:hover { border-color: #f4efe8; background: rgba(244, 239, 232, 0.06); transform: translateY(-2px); }\n.ds-btn-ghost:hover .ds-btn-ghost__icon { transform: translateX(4px); }\n.ds-btn-ghost:active { transform: translateY(0); }\n.ds-btn-ghost:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Near-square form field on a 3.5% paper wash with a 1px Line Strong border; focus swaps to a crimson border and a 3px crimson halo.",
+      "html": "<div class=\"ds-field\">\n  <label class=\"ds-field__label\" for=\"ds-field-email\">Email</label>\n  <input class=\"ds-field__input\" id=\"ds-field-email\" type=\"email\" placeholder=\"tu@email.com\" autocomplete=\"email\" />\n</div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif; }\n.ds-field__label { color: #d6cec5; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; }\n.ds-field__input {\n  width: 100%; min-height: 48px; padding: 0.8rem 0.95rem;\n  border: 1px solid rgba(244, 239, 232, 0.26); border-radius: 3px;\n  background: rgba(244, 239, 232, 0.035); color: #f4efe8;\n  font: inherit; font-size: 0.95rem; line-height: 1.5;\n  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;\n}\n.ds-field__input::placeholder { color: #8e867f; opacity: 1; }\n.ds-field__input:hover { border-color: rgba(244, 239, 232, 0.42); }\n.ds-field__input:focus { outline: none; border-color: #e5483f; background: rgba(244, 239, 232, 0.05); box-shadow: 0 0 0 3px rgba(229, 72, 63, 0.22); }"
+    },
+    {
+      "name": "Contact Form Panel",
+      "kind": "input",
+      "refersTo": "form-panel",
+      "description": "Ink Soft panel with a 4px radius, hairline border, two-column name/email row, near-square fields and the honest hint pointing to WhatsApp.",
+      "html": "<form class=\"ds-form\">\n  <div class=\"ds-form__row\">\n    <div class=\"ds-field\">\n      <label class=\"ds-field__label\" for=\"ds-form-name\">Nombre</label>\n      <input class=\"ds-field__input\" id=\"ds-form-name\" type=\"text\" placeholder=\"Tu nombre\" autocomplete=\"name\" />\n    </div>\n    <div class=\"ds-field\">\n      <label class=\"ds-field__label\" for=\"ds-form-email\">Email</label>\n      <input class=\"ds-field__input\" id=\"ds-form-email\" type=\"email\" placeholder=\"tu@email.com\" autocomplete=\"email\" />\n    </div>\n  </div>\n  <div class=\"ds-field\">\n    <label class=\"ds-field__label\" for=\"ds-form-message\">Mensaje</label>\n    <textarea class=\"ds-field__input ds-field__textarea\" id=\"ds-form-message\" rows=\"5\" placeholder=\"Contame qué necesitás, para cuándo y si ya tenés algo armado.\"></textarea>\n  </div>\n  <div class=\"ds-form__foot\">\n    <button class=\"ds-form__submit\" type=\"submit\">Enviar mensaje<svg class=\"ds-form__submit-icon\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></button>\n    <p class=\"ds-form__hint\">El formulario todavía no envía mensajes. Por ahora, <a href=\"#whatsapp\">escribime por WhatsApp</a>.</p>\n  </div>\n</form>",
+      "css": ".ds-form {\n  display: grid; gap: 1.15rem; padding: clamp(1.35rem, 3vw, 2.4rem);\n  border: 1px solid rgba(244, 239, 232, 0.12); border-radius: 4px; background: #121010;\n  font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif; color: #f4efe8;\n}\n.ds-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }\n.ds-form .ds-field { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }\n.ds-form .ds-field__label { color: #d6cec5; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; }\n.ds-form .ds-field__input {\n  width: 100%; min-height: 48px; padding: 0.8rem 0.95rem;\n  border: 1px solid rgba(244, 239, 232, 0.26); border-radius: 3px;\n  background: rgba(244, 239, 232, 0.035); color: #f4efe8;\n  font: inherit; font-size: 0.95rem; line-height: 1.5;\n  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;\n}\n.ds-form .ds-field__textarea { min-height: 138px; resize: vertical; }\n.ds-form .ds-field__input::placeholder { color: #8e867f; opacity: 1; }\n.ds-form .ds-field__input:hover { border-color: rgba(244, 239, 232, 0.42); }\n.ds-form .ds-field__input:focus { outline: none; border-color: #e5483f; background: rgba(244, 239, 232, 0.05); box-shadow: 0 0 0 3px rgba(229, 72, 63, 0.22); }\n.ds-form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.35rem; margin-top: 0.25rem; }\n.ds-form__submit {\n  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;\n  min-height: 50px; padding: 0.8rem 1.55rem; border: 1px solid transparent; border-radius: 999px;\n  background: #c9282b; color: #fffaf5; font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif; font-size: 0.9rem; font-weight: 600;\n  line-height: 1.2; letter-spacing: 0.005em; white-space: nowrap; cursor: pointer;\n  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.85);\n  transition: background-color 0.35s cubic-bezier(.16,1,.3,1), box-shadow 0.35s cubic-bezier(.16,1,.3,1), transform 0.35s cubic-bezier(.16,1,.3,1);\n}\n.ds-form__submit-icon { flex: none; width: 1.05rem; height: 1.05rem; transition: transform 0.35s cubic-bezier(.16,1,.3,1); }\n.ds-form__submit:hover { background: #b32023; box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.9); transform: translateY(-2px); }\n.ds-form__submit:hover .ds-form__submit-icon { transform: translate(2px, -2px); }\n.ds-form__submit:active { transform: translateY(0); }\n.ds-form__submit:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; }\n.ds-form__hint { flex: 1 1 190px; max-width: 34ch; margin: 0; color: #a79f97; font-size: 0.82rem; line-height: 1.55; }\n.ds-form__hint a { color: #f4efe8; text-decoration: underline; text-decoration-color: #e5483f; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.3s ease; }\n.ds-form__hint a:hover { color: #e5483f; }\n.ds-form__hint a:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; border-radius: 2px; }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "description": "Slim Ink bar with the italic serif wordmark and crimson full stop, Manrope links with a scaling crimson underline, and the small primary CTA pill (desktop state).",
+      "html": "<header class=\"ds-header\">\n  <a class=\"ds-brand\" href=\"#inicio\" aria-label=\"Tomás Silvetti — Inicio\">Tomás Silvetti<span class=\"ds-brand__dot\">.</span></a>\n  <nav class=\"ds-nav\" aria-label=\"Navegación principal\">\n    <a href=\"#sobre-mi\">Sobre mí</a>\n    <a href=\"#beneficios\">Beneficios</a>\n    <a href=\"#proceso\">Proceso</a>\n    <a class=\"ds-nav__link--active\" href=\"#contacto\" aria-current=\"true\">Contacto</a>\n  </nav>\n  <a class=\"ds-header__cta\" href=\"#contacto\">Hablemos</a>\n</header>",
+      "css": ".ds-header {\n  display: flex; align-items: center; justify-content: space-between; gap: 1rem;\n  min-height: 80px; padding: 1rem clamp(1.25rem, 4vw, 3rem);\n  background: #0b0a0a; border-bottom: 1px solid rgba(244, 239, 232, 0.12);\n  font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif;\n}\n.ds-brand {\n  display: inline-flex; align-items: baseline; white-space: nowrap;\n  font-family: 'Playfair Display',Georgia,'Times New Roman',serif; font-style: italic; font-weight: 600; font-size: 1.45rem;\n  line-height: 1; letter-spacing: -0.015em; color: #f4efe8; text-decoration: none;\n}\n.ds-brand__dot { margin-left: 0.05em; font-style: normal; color: #e5483f; }\n.ds-nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(1.5rem, 2.5vw, 2.5rem); }\n.ds-nav a { position: relative; padding-block: 0.4rem; color: #d6cec5; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: color 0.3s ease; }\n.ds-nav a::after {\n  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #e5483f;\n  transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(.16,1,.3,1);\n}\n.ds-nav a:hover, .ds-nav a.ds-nav__link--active { color: #f4efe8; }\n.ds-nav a:hover::after, .ds-nav a.ds-nav__link--active::after { transform: scaleX(1); }\n.ds-nav a:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; border-radius: 2px; }\n.ds-header__cta {\n  display: inline-flex; align-items: center; justify-content: center;\n  min-height: 42px; padding: 0.5rem 1.15rem; border-radius: 999px;\n  background: #c9282b; color: #fffaf5; font-size: 0.84rem; font-weight: 600; line-height: 1.2;\n  letter-spacing: 0.005em; text-decoration: none; white-space: nowrap;\n  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.85);\n  transition: background-color 0.35s cubic-bezier(.16,1,.3,1), transform 0.35s cubic-bezier(.16,1,.3,1);\n}\n.ds-header__cta:hover { background: #b32023; transform: translateY(-2px); }\n.ds-header__cta:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; }"
+    },
+    {
+      "name": "Mobile Menu",
+      "kind": "nav",
+      "description": "Open mobile menu: Ink panel under the header with hairline-ruled rows set in large Playfair italic, crimson arrow icons, and the toggle in its close state.",
+      "html": "<div class=\"ds-menu-demo\">\n  <div class=\"ds-menu-bar\">\n    <a class=\"ds-brand\" href=\"#inicio\" aria-label=\"Tomás Silvetti — Inicio\">Tomás Silvetti<span class=\"ds-brand__dot\">.</span></a>\n    <button class=\"ds-menu-toggle\" type=\"button\" aria-expanded=\"true\" aria-label=\"Cerrar menú\">\n      <span>Cerrar</span>\n      <span class=\"ds-menu-toggle__ring\" aria-hidden=\"true\"><span></span><span></span></span>\n    </button>\n  </div>\n  <nav class=\"ds-mobile-menu\" aria-label=\"Navegación móvil\">\n    <ul role=\"list\">\n    <li style=\"--i:0\"><a href=\"#inicio\"><span>Inicio</span><svg class=\"ds-mobile-menu__arrow\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></a></li>\n    <li style=\"--i:1\"><a href=\"#sobre-mi\"><span>Sobre mí</span><svg class=\"ds-mobile-menu__arrow\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></a></li>\n    <li style=\"--i:2\"><a href=\"#beneficios\"><span>Beneficios</span><svg class=\"ds-mobile-menu__arrow\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></a></li>\n    <li style=\"--i:3\"><a href=\"#proceso\"><span>Proceso</span><svg class=\"ds-mobile-menu__arrow\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></a></li>\n    <li style=\"--i:4\"><a href=\"#contacto\"><span>Contacto</span><svg class=\"ds-mobile-menu__arrow\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></a></li>\n    </ul>\n    <div class=\"ds-mobile-menu__foot\">\n      <a class=\"ds-mobile-menu__secondary\" href=\"/portfolio/\">Ver portfolio<svg class=\"ds-mobile-menu__arrow\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></a>\n      <a class=\"ds-mobile-menu__secondary\" href=\"#whatsapp\">Escribime por WhatsApp<svg class=\"ds-mobile-menu__arrow\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></a>\n      <p class=\"ds-mobile-menu__note\">Tomás Silvetti · Desarrollo web</p>\n    </div>\n  </nav>\n</div>",
+      "css": ".ds-menu-demo { background: #0b0a0a; color: #f4efe8; font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif; }\n.ds-menu-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.25rem, 4vw, 3rem); border-bottom: 1px solid rgba(244, 239, 232, 0.12); }\n.ds-brand { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: 'Playfair Display',Georgia,'Times New Roman',serif; font-style: italic; font-weight: 600; font-size: 1.45rem; line-height: 1; letter-spacing: -0.015em; color: #f4efe8; text-decoration: none; }\n.ds-brand__dot { margin-left: 0.05em; font-style: normal; color: #e5483f; }\n.ds-menu-toggle { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 44px; padding: 0.25rem 0 0.25rem 0.5rem; border: 0; background: none; color: #f4efe8; font: inherit; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.01em; cursor: pointer; }\n.ds-menu-toggle__ring { position: relative; width: 30px; height: 30px; border: 1px solid #e5483f; border-radius: 50%; background: rgba(229, 72, 63, 0.12); transition: border-color 0.3s ease, background 0.3s ease; }\n.ds-menu-toggle__ring span { position: absolute; top: 50%; left: 50%; width: 10px; height: 1px; background: #f4efe8; }\n.ds-menu-toggle__ring span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }\n.ds-menu-toggle__ring span:nth-child(2) { transform: translate(-50%, -50%) rotate(-45deg); }\n.ds-menu-toggle:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; border-radius: 2px; }\n.ds-mobile-menu { display: flex; flex-direction: column; padding: 1rem clamp(1.25rem, 4vw, 3rem) 2rem; background: #0b0a0a; }\n.ds-mobile-menu ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(244, 239, 232, 0.12); }\n.ds-mobile-menu li { border-bottom: 1px solid rgba(244, 239, 232, 0.12); animation: ds-menu-row 0.45s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(0.06s + var(--i) * 0.045s); }\n.ds-mobile-menu li a {\n  display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.05rem;\n  color: #f4efe8; font-family: 'Playfair Display',Georgia,'Times New Roman',serif; font-style: italic; font-weight: 500;\n  font-size: clamp(1.85rem, 8.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; text-decoration: none;\n  transition: color 0.3s ease, padding-left 0.4s cubic-bezier(.16,1,.3,1);\n}\n.ds-mobile-menu__arrow { flex: none; color: #e5483f; opacity: 0.55; transition: opacity 0.3s ease, transform 0.4s cubic-bezier(.16,1,.3,1); }\n.ds-mobile-menu li a:hover, .ds-mobile-menu li a:focus-visible { padding-left: 0.5rem; }\n.ds-mobile-menu li a:hover .ds-mobile-menu__arrow { opacity: 1; transform: translate(2px, -2px); }\n.ds-mobile-menu li a:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; border-radius: 2px; }\n.ds-mobile-menu__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding-top: 2.25rem; }\n.ds-mobile-menu__secondary { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; color: #d6cec5; font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: color 0.3s ease; }\n.ds-mobile-menu__secondary .ds-mobile-menu__arrow { opacity: 1; transition: transform 0.35s cubic-bezier(.16,1,.3,1); }\n.ds-mobile-menu__secondary:hover { color: #f4efe8; }\n.ds-mobile-menu__secondary:hover .ds-mobile-menu__arrow { transform: translate(2px, -2px); }\n.ds-mobile-menu__secondary:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; border-radius: 2px; }\n.ds-mobile-menu__note { margin: 1rem 0 0; color: #a79f97; font-size: 0.8rem; letter-spacing: 0.02em; }\n@keyframes ds-menu-row { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }\n@media (prefers-reduced-motion: reduce) { .ds-mobile-menu li { animation: none; } }"
+    },
+    {
+      "name": "Hairline Benefit Grid",
+      "kind": "card",
+      "description": "The anti-card pattern: open cells divided by 1px hairlines, each with a crimson 1.5px-stroke icon, a Manrope 500 title and a Muted 36ch description; hover warms the icon to Ember.",
+      "html": "<ul class=\"ds-benefits\" role=\"list\">\n  <li class=\"ds-benefit\">\n    <span class=\"ds-benefit__icon\"><svg class=\"ds-benefit__svg\" viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2.5 5 13.4h5.7L10 21.5l8-10.9h-5.7L13 2.5Z\"/></svg></span>\n    <h3 class=\"ds-benefit__title\">Velocidad</h3>\n    <p class=\"ds-benefit__text\">Un sitio que carga en segundos. Cada visita que no espera es una persona más que conoce lo que ofrecés.</p>\n  </li>\n  <li class=\"ds-benefit\">\n    <span class=\"ds-benefit__icon\"><svg class=\"ds-benefit__svg\" viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg></span>\n    <h3 class=\"ds-benefit__title\">Presencia online</h3>\n    <p class=\"ds-benefit__text\">Aparecé cuando te buscan. Un sitio bien construido y optimizado para Google ayuda a que nuevos clientes te encuentren.</p>\n  </li>\n  <li class=\"ds-benefit\">\n    <span class=\"ds-benefit__icon\"><svg class=\"ds-benefit__svg\" viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4\" width=\"17\" height=\"16\" rx=\"1.5\"/><path d=\"M3.5 9.5h17M9.5 9.5V20\"/></svg></span>\n    <h3 class=\"ds-benefit__title\">Información estructurada</h3>\n    <p class=\"ds-benefit__text\">Cada sección en su lugar. Servicios, precios y contacto se entienden de un vistazo, en cualquier pantalla.</p>\n  </li>\n</ul>",
+      "css": ".ds-benefits {\n  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none;\n  border-top: 1px solid rgba(244, 239, 232, 0.12); font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif;\n}\n.ds-benefit { padding: 2.5rem clamp(1.5rem, 2.8vw, 2.75rem) 2.9rem; border-bottom: 1px solid rgba(244, 239, 232, 0.12); border-left: 1px solid rgba(244, 239, 232, 0.12); }\n.ds-benefit:first-child { padding-left: 0; border-left: 0; }\n.ds-benefit:last-child { padding-right: 0; }\n.ds-benefit__icon { display: inline-flex; color: #e5483f; transition: transform 0.45s cubic-bezier(.16,1,.3,1), color 0.45s ease; }\n.ds-benefit__svg { width: 28px; height: 28px; }\n.ds-benefit__title { margin: 1.35rem 0 0; color: #f4efe8; font-size: clamp(1.1rem, 1.35vw, 1.22rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }\n.ds-benefit__text { max-width: 36ch; margin: 0.65rem 0 0; color: #a79f97; font-size: 0.95rem; line-height: 1.68; }\n@media (hover: hover) {\n  .ds-benefit:hover .ds-benefit__icon { transform: translateY(-3px); color: #f2994a; }\n}"
+    },
+    {
+      "name": "Hero Cover Lockup",
+      "kind": "custom",
+      "description": "The signature first viewport: 100svh Ink cover with ember bloom, crimson falloff and masked hairline grid behind a mixed-voice headline, two pill buttons and the pulsing availability status.",
+      "html": "<section class=\"ds-hero\" aria-label=\"Hero\">\n  <div class=\"ds-hero__bg\" aria-hidden=\"true\">\n    <div class=\"ds-hero__glow ds-hero__glow--ember\"></div>\n    <div class=\"ds-hero__glow ds-hero__glow--crimson\"></div>\n    <div class=\"ds-hero__grid\"></div>\n  </div>\n  <div class=\"ds-hero__inner\">\n    <h1 class=\"ds-hero__title\">\n      <span class=\"ds-hero__line ds-hero__line--1\"><span>Sitios web</span></span>\n      <span class=\"ds-hero__line ds-hero__line--2\"><span class=\"ds-hero__serif\">que trabajan</span></span>\n      <span class=\"ds-hero__line ds-hero__line--3\"><span><span class=\"ds-hero__sans\">para tu</span> <em class=\"ds-hero__serif ds-hero__accent\">negocio</em></span></span>\n    </h1>\n    <div class=\"ds-hero__foot\">\n      <div class=\"ds-hero__copy\">\n        <p class=\"ds-hero__desc\">Diseño y desarrollo sitios web rápidos, claros y a medida para que tu negocio se encuentre y se recuerde.</p>\n        <div class=\"ds-hero__actions\">\n          <a class=\"ds-btn-primary\" href=\"#contacto\">Hablemos de tu proyecto<svg class=\"ds-btn-primary__icon\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M8 7h9v9\"/></svg></a>\n          <a class=\"ds-btn-ghost\" href=\"/portfolio/\">Ver portfolio<svg class=\"ds-btn-ghost__icon\" viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a>\n        </div>\n      </div>\n      <p class=\"ds-hero__status\"><span class=\"ds-hero__pulse\" aria-hidden=\"true\"></span>Disponible para nuevos proyectos</p>\n    </div>\n  </div>\n</section>",
+      "css": ".ds-hero { position: relative; display: flex; min-height: 100svh; overflow: clip; background: #0b0a0a; color: #f4efe8; font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif; }\n.ds-hero__bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }\n.ds-hero__glow { position: absolute; border-radius: 50%; filter: blur(8px); }\n.ds-hero__glow--ember {\n  top: clamp(-360px, -24vw, -150px); right: clamp(-340px, -20vw, -110px); width: clamp(440px, 64vw, 940px); aspect-ratio: 1;\n  background: radial-gradient(closest-side, rgba(245, 160, 82, 0.68), rgba(229, 72, 63, 0.36) 42%, rgba(229, 72, 63, 0) 72%);\n  animation: ds-ember-breathe 14s ease-in-out infinite alternate;\n}\n.ds-hero__glow--crimson {\n  bottom: -34%; left: -26%; width: clamp(340px, 48vw, 700px); aspect-ratio: 1;\n  background: radial-gradient(closest-side, rgba(201, 40, 43, 0.3), rgba(125, 22, 24, 0.12) 48%, rgba(125, 22, 24, 0) 74%);\n}\n.ds-hero__grid {\n  position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, calc(1240px + clamp(1.25rem, 4vw, 3rem) * 2)); transform: translateX(-50%); opacity: 0.65;\n  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 86%, transparent);\n  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 86%, transparent);\n}\n.ds-hero__grid::before {\n  content: ''; position: absolute; inset: 0 clamp(1.25rem, 4vw, 3rem); border-right: 1px solid rgba(244, 239, 232, 0.12);\n  background-image: linear-gradient(to right, rgba(244, 239, 232, 0.12) 1px, transparent 1px); background-size: calc(100% / 4) 100%;\n}\n.ds-hero__inner {\n  position: relative; z-index: 1; display: flex; flex-direction: column; gap: clamp(2rem, 5vh, 3.5rem);\n  width: 100%; max-width: calc(1240px + clamp(1.25rem, 4vw, 3rem) * 2); min-height: 100svh; margin-inline: auto;\n  padding: calc(80px + clamp(2.25rem, 6vh, 4.25rem)) clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 3.5vh, 2.5rem);\n}\n.ds-hero__title { margin: 0; color: #f4efe8; font-size: clamp(2.9rem, 12vw, 4.6rem); font-weight: 200; line-height: 0.95; letter-spacing: -0.04em; }\n.ds-hero__line { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }\n.ds-hero__line > span { display: inline-block; animation: ds-hero-rise 1.15s cubic-bezier(.16,1,.3,1) both; }\n.ds-hero__line--1 { text-transform: uppercase; }\n.ds-hero__line--1 > span { animation-delay: 0.08s; }\n.ds-hero__line--2 > span { animation-delay: 0.2s; }\n.ds-hero__line--3 > span { animation-delay: 0.32s; }\n.ds-hero__serif { font-family: 'Playfair Display',Georgia,'Times New Roman',serif; font-style: italic; font-weight: 500; letter-spacing: -0.025em; }\n.ds-hero__accent { color: #e5483f; }\n.ds-hero__sans { text-transform: uppercase; }\n.ds-hero__foot { display: flex; flex-direction: column; gap: 1.35rem; margin-top: auto; }\n.ds-hero__copy { animation: ds-hero-fade 0.9s cubic-bezier(.16,1,.3,1) both; animation-delay: 0.55s; }\n.ds-hero__desc { max-width: 46ch; margin: 0; color: #d6cec5; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.65; }\n.ds-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }\n.ds-hero__status { display: inline-flex; align-items: center; gap: 0.6rem; align-self: flex-start; margin: 0; color: #a79f97; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.02em; animation: ds-hero-fade 0.9s cubic-bezier(.16,1,.3,1) both; animation-delay: 0.7s; }\n.ds-hero__pulse { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #e5483f; }\n.ds-hero__pulse::after { content: ''; position: absolute; inset: -4px; border: 1px solid #e5483f; border-radius: 50%; opacity: 0; animation: ds-pulse-ring 2.8s ease-out infinite; }\n.ds-hero .ds-btn-primary, .ds-hero .ds-btn-ghost {\n  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 50px; padding: 0.8rem 1.55rem;\n  border-radius: 999px; font-size: 0.9rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.005em; text-decoration: none; white-space: nowrap;\n  transition: background-color 0.35s cubic-bezier(.16,1,.3,1), border-color 0.35s cubic-bezier(.16,1,.3,1), box-shadow 0.35s cubic-bezier(.16,1,.3,1), transform 0.35s cubic-bezier(.16,1,.3,1);\n}\n.ds-hero .ds-btn-primary { border: 1px solid transparent; background: #c9282b; color: #fffaf5; box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.85); }\n.ds-hero .ds-btn-primary:hover { background: #b32023; box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.9); transform: translateY(-2px); }\n.ds-hero .ds-btn-primary:hover .ds-btn-primary__icon { transform: translate(2px, -2px); }\n.ds-hero .ds-btn-ghost { border: 1px solid rgba(244, 239, 232, 0.26); background: transparent; color: #f4efe8; }\n.ds-hero .ds-btn-ghost:hover { border-color: #f4efe8; background: rgba(244, 239, 232, 0.06); transform: translateY(-2px); }\n.ds-hero .ds-btn-ghost:hover .ds-btn-ghost__icon { transform: translateX(4px); }\n.ds-hero .ds-btn-primary svg, .ds-hero .ds-btn-ghost svg { flex: none; width: 1.05rem; height: 1.05rem; transition: transform 0.35s cubic-bezier(.16,1,.3,1); }\n.ds-hero .ds-btn-primary:focus-visible, .ds-hero .ds-btn-ghost:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; }\n@keyframes ds-hero-rise { from { transform: translateY(112%); } to { transform: translateY(0); } }\n@keyframes ds-hero-fade { from { transform: translateY(16px); } to { transform: none; } }\n@keyframes ds-ember-breathe { from { opacity: 0.82; transform: scale(0.98); } to { opacity: 1; transform: scale(1.05); } }\n@keyframes ds-pulse-ring { 0% { opacity: 0.7; transform: scale(0.6); } 70%, 100% { opacity: 0; transform: scale(1.7); } }\n@media (max-width: 519px) {\n  .ds-hero__actions { flex-direction: column; align-items: stretch; }\n  .ds-hero__actions .ds-btn-primary, .ds-hero__actions .ds-btn-ghost { width: 100%; }\n}\n@media (min-width: 640px) { .ds-hero__title { font-size: clamp(4rem, 10.4vw, 7.4rem); } }\n@media (min-width: 900px) {\n  .ds-hero__title { font-size: clamp(4.2rem, 9.6vw, 7.6rem); line-height: 0.92; }\n  .ds-hero__line--2 { padding-left: 0.55em; }\n  .ds-hero__line--3 { white-space: nowrap; }\n  .ds-hero__grid::before { background-size: calc(100% / 12) 100%; }\n  .ds-hero__foot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2.5rem; }\n  .ds-hero__status { align-self: flex-end; margin-right: 4.75rem; padding-bottom: 0.5rem; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ds-hero__line > span, .ds-hero__copy, .ds-hero__status, .ds-hero__glow--ember, .ds-hero__pulse::after { animation: none; }\n}"
+    },
+    {
+      "name": "Custom Cursor",
+      "kind": "custom",
+      "description": "Static stand-in for the pointer-following cursor: 6px crimson dot with glow and a 36px hairline ring that grows, turns crimson and fills 10% over interactive areas. In the build the ring lags behind the dot at a 0.16 per-frame lerp.",
+      "html": "<div class=\"ds-cursor-demo\" tabindex=\"0\" role=\"img\" aria-label=\"Vista previa del cursor personalizado\">\n  <span class=\"ds-cursor-demo__ring\" aria-hidden=\"true\"></span>\n  <span class=\"ds-cursor-demo__dot\" aria-hidden=\"true\"></span>\n  <span class=\"ds-cursor-demo__label\">Hover o foco: el anillo crece y el punto se encoge</span>\n</div>",
+      "css": ".ds-cursor-demo {\n  position: relative; display: flex; align-items: flex-end; justify-content: center;\n  min-height: 200px; padding: 1.25rem; overflow: hidden;\n  background: #0b0a0a; border: 1px solid rgba(244, 239, 232, 0.12);\n  font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif;\n}\n.ds-cursor-demo__ring {\n  position: absolute; left: 50%; top: 46%; width: 36px; height: 36px; margin: -18px 0 0 -18px;\n  border: 1px solid rgba(244, 239, 232, 0.5); border-radius: 50%;\n  transition: transform 0.35s cubic-bezier(.16,1,.3,1), background 0.35s ease, border-color 0.35s ease;\n}\n.ds-cursor-demo__dot {\n  position: absolute; left: 50%; top: 46%; width: 6px; height: 6px; margin: -3px 0 0 -3px;\n  border-radius: 50%; background: #e5483f; box-shadow: 0 0 14px rgba(229, 72, 63, 0.9);\n  transition: transform 0.2s ease;\n}\n.ds-cursor-demo:hover .ds-cursor-demo__ring, .ds-cursor-demo:focus-visible .ds-cursor-demo__ring { transform: scale(1.6); border-color: #e5483f; background: rgba(229, 72, 63, 0.1); }\n.ds-cursor-demo:hover .ds-cursor-demo__dot, .ds-cursor-demo:focus-visible .ds-cursor-demo__dot { transform: scale(0.6); }\n.ds-cursor-demo:active .ds-cursor-demo__ring { transform: scale(0.82); }\n.ds-cursor-demo:active:hover .ds-cursor-demo__ring { transform: scale(1.3); }\n.ds-cursor-demo:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; }\n.ds-cursor-demo__label { position: relative; color: #a79f97; font-size: 0.8rem; letter-spacing: 0.02em; text-align: center; }"
+    },
+    {
+      "name": "Floating WhatsApp Button",
+      "kind": "custom",
+      "refersTo": "whatsapp-button",
+      "description": "56px filled crimson circle with the filled WhatsApp glyph and a pill tooltip that slides in on hover or keyboard focus (shown here on an Ink demo plate instead of fixed positioning).",
+      "html": "<div class=\"ds-whatsapp-demo\">\n  <a class=\"ds-whatsapp\" href=\"#whatsapp\" aria-label=\"Escribime por WhatsApp\">\n    <span class=\"ds-whatsapp__tip\" aria-hidden=\"true\">¿Hablamos?</span>\n    <svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z\"/></svg>\n  </a>\n</div>",
+      "css": ".ds-whatsapp-demo { display: flex; align-items: center; justify-content: flex-end; min-height: 140px; padding: 2rem 2rem 2rem 9.5rem; background: #0b0a0a; }\n.ds-whatsapp {\n  position: relative; display: grid; place-items: center; width: 56px; height: 56px;\n  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 50%; background: #c9282b; color: #fffaf5;\n  text-decoration: none; box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.8);\n  transition: opacity 0.6s cubic-bezier(.16,1,.3,1), transform 0.45s cubic-bezier(.16,1,.3,1), background 0.35s ease;\n}\n.ds-whatsapp:hover { background: #b32023; transform: translateY(-3px); }\n.ds-whatsapp:active { transform: scale(0.96); }\n.ds-whatsapp:focus-visible { outline: 2px solid #e5483f; outline-offset: 4px; }\n.ds-whatsapp__tip {\n  position: absolute; right: calc(100% + 12px); top: 50%; padding: 0.42rem 0.8rem;\n  border: 1px solid rgba(244, 239, 232, 0.26); border-radius: 999px; background: #121010; color: #f4efe8;\n  font-family: 'Manrope','Segoe UI',system-ui,-apple-system,sans-serif; font-size: 0.8rem; font-weight: 500; white-space: nowrap; pointer-events: none;\n  opacity: 0; transform: translateY(-50%) translateX(6px);\n  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(.16,1,.3,1);\n}\n.ds-whatsapp:hover .ds-whatsapp__tip, .ds-whatsapp:focus-visible .ds-whatsapp__tip { opacity: 1; transform: translateY(-50%) translateX(0); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Studio Issue",
+    "overview": "This is a dark editorial studio issue: a single-owner design magazine where the offer is set like a cover story. The ground is warm near-black, the type is paper-white, and the page is organised like print — full-bleed hairline rules between sections, a faint column grid behind the hero, a wordmark closed by a crimson full stop. The headline voice is deliberately split: very light Manrope capitals state the offer plainly, and a Playfair Display italic phrase answers it with warmth. Red is spot ink, not paint: it marks the emphasised word, the primary pill, the icon, the focus ring and the cursor dot. One ember bloom leaks in from the top-right corner of the hero and nowhere else.\n\nThe system refuses the light, rounded, card-heavy freelancer template and the neon-agency look in equal measure. There are no cards, no glass panels, no gradient text, no icon badges, no second accent hue. Density is editorial rather than compact: sections breathe on a generous vertical rhythm, content sits in a centred 1240px container, and every element aligns to a hairline or the column grid. Depth is flat and tonal, carried by three warm blacks and the hero's light rather than by shadows.\n\nInteraction is quiet and precise. Buttons are pills that lift 2px; fields are near-square and light up with a crimson halo on focus; the primary call to action recurs in the header, the hero, the end of the process, the contact form and a floating WhatsApp circle. Motion follows one ease-out curve and is limited to a rise-and-fade reveal, a slow breathing bloom, a pulsing availability dot and a lagging hairline cursor ring — all switched off under reduced motion.",
+    "keyCharacteristics": [
+      "Warm near-black grounds (Ink, Ink Soft, Footer Black) with paper-white text and a warm grey for supporting copy.",
+      "One accent family: crimson for emphasis text and filled actions, ember for the hero bloom and hover warmth; never a second hue.",
+      "Two-voice display type: light Manrope (200–300) paired with Playfair Display italic (500) on every headline; uppercase reserved for the hero sans lines.",
+      "Hairline architecture: 1px rules at 12% paper alpha divide everything; a stronger 26% alpha only where a control needs a boundary.",
+      "Pill actions (999px) against near-square inputs (3px) and panels (4px); circles for icon wells, dots and light.",
+      "Flat pages, one atmospheric hero: a breathing ember bloom top-right and a dim crimson falloff bottom-left.",
+      "Self-hosted variable fonts, authored 1.5px-stroke SVG icons, a dot-and-ring custom cursor on fine pointers, and strictly restrained motion."
+    ],
+    "rules": [
+      {
+        "name": "The Warm Black Rule",
+        "body": "Every ground is a warm near-black from the Ink family. Never pure black, never cool grey, never a light section; the footer's deeper black is the only ground change a page may use.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "Crimson is the only accent family. It appears as spot ink on a word, icon, dot, hairline or the fill of an actionable pill — never as a decorative wash, card fill, gradient text or neon glow. Ember exists only in the hero bloom and as a hover tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Anything divided inside content is divided by a 1px line at Line alpha; Line Strong is reserved for the outline of a control (ghost button, field, icon ring, tooltip). No thick borders and no filled dividers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mixed-Voice Rule",
+        "body": "Every headline is a duet: upright Manrope line(s) paired with one Playfair Display italic phrase, which usually carries the last line and, when it is the payoff, wears Crimson. Never a whole headline in serif (the mobile menu and wordmark are navigation, not headlines) and never an emphasised phrase in sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light Display Rule",
+        "body": "Large type gets lighter, not heavier: hero 200, section titles 300, serif emphasis 500. Nothing at heading scale is set at 600 or above; 600 is reserved for labels and button text, 500 for titles, navigation and serif accents.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cover-Line Rule",
+        "body": "Only the hero sets Manrope in uppercase; every other headline is sentence case, and the italic phrase always keeps sentence case. Never set the serif in all caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fold Rule",
+        "body": "The hero always fills at least 100svh: the headline owns the top, and the description, actions and status are pushed to the bottom edge. No other section is height-locked.",
+        "section": "layout"
+      },
+      {
+        "name": "The Rule-Between-Sections Rule",
+        "body": "Sections change by a full-bleed 1px hairline and vertical space, never by cards, boxes or background swaps; Footer Black is the only ground change on the page.",
+        "section": "layout"
+      },
+      {
+        "name": "The Gutter-Clearing Rule",
+        "body": "Fixed elements never sit over content. The footer bottom bar reserves 4.75rem of right clearance from 560px, and the availability status in the hero reserves the same from 900px, both to stay clear of the floating WhatsApp button.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-Paper Rule",
+        "body": "Surfaces are flat at rest. A shadow appears only under a filled control that floats (neutral black, negative spread), as a crimson halo on a focused field, or as the cursor dot's own glow. Never on cards, images, text or resting panels.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Light Source Rule",
+        "body": "Atmosphere is a hero privilege: one ember bloom top-right and its dim crimson counterweight bottom-left, both inside the hero, both gone under reduced motion. No other section adds glow, gradient or blur.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-or-Panel Rule",
+        "body": "If it is pressed, it is a pill (999px); if it is typed into or sits on, it is near-square (3px fields, 4px panel). Never a pill-shaped field and never a rounded card.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One-and-a-Half Stroke Rule",
+        "body": "Borders are 1px hairlines; icons are 1.5px strokes with round caps and joins on a 24px box. No filled icons except the WhatsApp brand glyph, no icon fonts, no emoji.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do set every headline as a mixed-voice duet: upright Manrope 200–300 lines answered by one Playfair Display italic 500 phrase that carries the last line; colour that phrase Crimson when it is the payoff.",
+      "Do keep display type light (200 hero, 300 section titles) with tight tracking (-0.035em to -0.04em) and sentence case outside the hero; uppercase belongs to the hero's Manrope lines only.",
+      "Do build content on hairlines: full-bleed 1px rules between sections, 1px grid and list rules in Line, and Line Strong only on control borders.",
+      "Do keep the palette warm: Ink family grounds, Paper and Paper Soft text, Muted for supporting copy, Crimson as spot ink, Ember only for bloom and hover warmth.",
+      "Do use pills (999px) for every button and near-square corners (3px fields, 4px panels, 2px skip link) for everything else; circles (50%) for icon wells, dots and orbs.",
+      "Do keep the hero as the only atmosphere: one breathing ember bloom top-right, one dim crimson falloff bottom-left and the masked hairline column grid (4 columns mobile, 12 from 900px); nothing similar in later sections.",
+      "Do draw icons inline on a 24px viewBox with a 1.5px stroke, round caps and round joins, sized 16–28px; use the filled WhatsApp glyph only for the WhatsApp brand.",
+      "Do give focus a visible, consistent treatment: the global 2px Crimson outline at 4px offset; fields instead swap to a Crimson border plus a 3px crimson halo.",
+      "Do reserve 4.75rem of right clearance for the floating WhatsApp button (footer bottom bar from 560px, hero status line from 900px).",
+      "Do gate the custom cursor to fine, hover-capable pointers and disable cursor, reveals, bloom drift and pulse under prefers-reduced-motion; content must render complete with JavaScript off.",
+      "Do run state transitions on the single ease-out curve (0.3–0.45s for state, 0.9s for reveals, 1.15s for the hero rise) and keep the drop shadows under filled controls neutral black."
+    ],
+    "donts": [
+      "Don't build cards: no filled panels, rounded tiles, icon badges or drop shadows for benefits, facts, steps or channels — hairlines and grid columns only.",
+      "Don't use Crimson as a background wash, card fill, gradient text or neon glow; don't introduce a second accent hue or an upright Playfair Display face (italic is the only serif voice loaded).",
+      "Don't bold headlines, set serif in all caps, add decorative kickers above section titles, or set a whole headline in serif.",
+      "Don't round inputs into pills or square buttons off; don't add 8px+ corner radii, glass blur panels or light-theme sections.",
+      "Don't copy the cursor's zero-offset glow onto buttons, text, icons or cards, and don't colour the filled-button shadow crimson; filled controls keep neutral black drops.",
+      "Don't add ambient glow or gradients outside the hero, and don't run any loop other than the 14s bloom breath and the 2.8s status pulse.",
+      "Don't add bounce, spring or long cinematic motion; nothing moves more than a 22px reveal rise, a 2–4px hover nudge or the hero's masked line rise.",
+      "Don't replace hairlines with 2px borders or coloured borders outside the crimson field focus, the channel-well hover and the navigation underline."
+    ]
+  }
+}

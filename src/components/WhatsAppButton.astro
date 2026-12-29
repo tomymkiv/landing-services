@@ -1,0 +1,34 @@
+---
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { WHATSAPP_URL } from "../consts";
+---
+
+<a
+  class="group fixed right-[clamp(1rem,2.4vw,2rem)] bottom-[max(clamp(1rem,2.4vw,2rem),env(safe-area-inset-bottom))] z-90 grid size-14 place-items-center rounded-full border border-[rgba(255,255,255,0.14)] bg-red-strong text-[#fffaf5] shadow-[0_16px_34px_-14px_rgba(0,0,0,0.8)] transition-[opacity_.6s_var(--ease-out),translate_.45s_var(--ease-out),background-color_.35s_ease] [-webkit-tap-highlight-color:transparent] [html.js_&:not(.is-ready)]:translate-y-[14px] [html.js_&:not(.is-ready)]:scale-[0.92] [html.js_&:not(.is-ready)]:opacity-0 hover:-translate-y-[3px] hover:bg-red-strong-hover active:translate-y-0 active:scale-[0.96]"
+  href={WHATSAPP_URL}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Escribime por WhatsApp"
+  data-whatsapp
+>
+  <span
+    class="pointer-events-none absolute top-1/2 right-[calc(100%+12px)] translate-x-[6px] -translate-y-1/2 rounded-full border border-line-strong bg-ink-soft px-[.8rem] py-[.42rem] text-[.8rem] font-medium whitespace-nowrap text-paper opacity-0 transition-[opacity_.3s_ease,translate_.35s_var(--ease-out)] group-focus-visible:translate-x-0 group-focus-visible:opacity-100 group-hover:translate-x-0 group-hover:opacity-100 [@media(hover:none)]:hidden"
+    aria-hidden="true">¿Hablamos?</span
+  >
+  <WhatsAppIcon size={26} />
+</a>
+
+<script is:inline>
+  (() => {
+    const button = document.querySelector("[data-whatsapp]");
+    if (!button) return;
+
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.setTimeout(
+      () => button.classList.add("is-ready"),
+      reduced ? 0 : 700,
+    );
+  })();
+</script>

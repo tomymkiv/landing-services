@@ -1,0 +1,109 @@
+---
+import Icon from "./Icon.astro";
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+
+const steps = [
+  {
+    number: "01",
+    title: "Contacto",
+    text: "Me escribís y charlamos sobre tu negocio, tu idea y lo que necesitás. Sin compromiso.",
+  },
+  {
+    number: "02",
+    title: "Detección del problema",
+    text: "Revisamos juntos qué le falta a tu presencia digital y qué querés lograr con tu sitio.",
+  },
+  {
+    number: "03",
+    title: "Recolección de necesidades y materiales",
+    text: "Definimos alcance, contenidos, referencias y plazos. Vos reunís la información; yo le doy forma.",
+  },
+  {
+    number: "04",
+    title: "Desarrollo",
+    text: "Diseño y programo el sitio. Te muestro avances y ajustamos detalles sobre la marcha.",
+  },
+  {
+    number: "05",
+    title: "Entrega",
+    text: "Revisamos que todo funcione, publicamos el sitio y te explico cómo mantenerlo.",
+  },
+  {
+    number: "06",
+    title: "A disfrutar",
+    text: "Tu negocio ya está online. Empezá a recibir visitas, consultas y nuevas oportunidades.",
+  },
+];
+---
+
+<section
+  class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+  id="proceso"
+  aria-labelledby="process-title"
+>
+  <div
+    class="mx-auto grid w-full max-w-[calc(var(--container)+var(--gutter)*2)] gap-10 px-(--gutter) lg:grid-cols-[minmax(0,4.4fr)_minmax(0,7fr)] lg:items-start lg:gap-x-[clamp(3rem,6vw,6rem)]"
+  >
+    <div class="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)]">
+      <h2
+        class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+        id="process-title"
+        data-reveal
+      >
+        <span class="block">Así trabajo,</span>
+        <span class="block font-serif font-medium text-red italic"
+          >paso a paso.</span
+        >
+      </h2>
+      <p
+        class={`mt-6 max-w-[46ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty ${reveal}`}
+        data-reveal
+        style="--reveal-delay: 120ms"
+      >
+        Un proceso claro, sin sorpresas. Sabés en qué etapa está tu proyecto y
+        qué sigue después.
+      </p>
+    </div>
+
+    <div>
+      <ol class="border-t border-line" role="list">
+        {
+          steps.map((step) => (
+            <li
+              class={`group/step grid grid-cols-[44px_minmax(0,1fr)] gap-x-4 border-b border-line py-[1.6rem] lg:grid-cols-[64px_minmax(0,1fr)] lg:gap-x-5 lg:py-[1.9rem] lg:first:pt-[1.45rem] ${reveal}`}
+              data-reveal
+            >
+              <span
+                class="pt-[.16rem] font-serif text-[1.45rem] leading-[1.2] font-medium text-red italic transition-colors duration-400 group-hover/step:text-ember lg:text-[1.7rem]"
+                aria-hidden="true"
+              >
+                {step.number}
+              </span>
+              <div>
+                <h3 class="text-[1.15rem] leading-[1.35] font-medium tracking-[-.01em] text-paper transition-transform duration-450 ease-out group-hover/step:translate-x-1 lg:text-[1.22rem]">
+                  {step.title}
+                </h3>
+                <p class="mt-[.45rem] max-w-[54ch] text-[.95rem] leading-[1.68] text-muted text-pretty">
+                  {step.text}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class={`mt-[clamp(2rem,4vw,2.75rem)] ${reveal}`} data-reveal>
+        <a
+          class="group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out"
+          href="#contacto"
+          >Empecemos tu proyecto<Icon
+            name="arrow-up-right"
+            class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+          /></a
+        >
+      </div>
+    </div>
+  </div>
+</section>

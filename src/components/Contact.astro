@@ -1,0 +1,207 @@
+---
+import Icon from "./Icon.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { EMAIL, WHATSAPP_URL } from "../consts";
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+
+const fieldClass =
+  "w-full min-h-12 rounded-[3px] border border-line-strong bg-[rgba(244,239,232,0.035)] px-[.95rem] py-[.8rem] text-[.95rem] leading-[1.5] text-paper transition-[border-color,background-color,box-shadow] duration-300 placeholder:text-[#8e867f] placeholder:opacity-100 hover:border-[rgba(244,239,232,0.42)] focus:border-red focus:bg-[rgba(244,239,232,0.05)] focus:shadow-[0_0_0_3px_rgba(229,72,63,0.22)] focus:outline-none";
+
+const channelIcon =
+  "grid size-[42px] flex-none place-items-center rounded-full border border-line text-red transition-[border-color,background-color] duration-350 group-hover/channel:border-[rgba(229,72,63,0.6)] group-hover/channel:bg-[rgba(229,72,63,0.1)]";
+
+const channelArrow =
+  "flex-none text-muted transition-[color_.3s_ease,translate_.4s_var(--ease-out)] group-hover/channel:translate-x-0.5 group-hover/channel:-translate-y-0.5 group-hover/channel:text-paper";
+---
+
+<section
+  class="-scroll-m-[55px] relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+  id="contacto"
+  aria-labelledby="contact-title"
+>
+  <div
+    class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+  >
+    <h2
+      class={`text-[clamp(2.25rem,5.4vw,4.75rem)] leading-[1.02] font-light tracking-[-0.035em] text-paper text-balance ${reveal}`}
+      id="contact-title"
+      data-reveal
+    >
+      <span class="block">Tu próximo cliente</span>
+      <span class="block">ya te está buscando.</span>
+      <span class="block font-serif font-medium text-red italic"
+        >Que te encuentre.</span
+      >
+    </h2>
+
+    <div
+      class="mt-[clamp(3rem,6vw,5rem)] grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-x-[clamp(3rem,7vw,6.5rem)]"
+    >
+      <div
+        class={`lg:pt-[.35rem] ${reveal}`}
+        data-reveal
+        style="--reveal-delay: 120ms"
+      >
+        <p
+          class="max-w-[42ch] text-[clamp(1.02rem,1.25vw,1.12rem)] leading-[1.7] text-paper-soft text-pretty"
+        >
+          Contame qué necesitás y te respondo a la brevedad. Si preferís algo
+          más directo, escribime por WhatsApp y lo vemos por ahí.
+        </p>
+
+        <ul class="mt-[2.1rem] border-t border-line" role="list">
+          <li class="border-b border-line">
+            <a
+              class="group/channel flex items-center gap-4 py-[.95rem]"
+              href={`mailto:${EMAIL}`}
+            >
+              <span class={channelIcon}>
+                <Icon name="mail" size={20} />
+              </span>
+              <span class="flex min-w-0 flex-1 flex-col gap-[.15rem]">
+                <span
+                  class="text-[.72rem] font-semibold tracking-[.12em] text-muted uppercase"
+                  >Email</span
+                >
+                <span
+                  class="text-[.97rem] leading-[1.4] font-medium text-paper wrap-anywhere"
+                  >{EMAIL}</span
+                >
+              </span>
+              <Icon name="arrow-up-right" size={18} class={channelArrow} />
+            </a>
+          </li>
+          <li class="border-b border-line">
+            <a
+              class="group/channel flex items-center gap-4 py-[.95rem]"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class={channelIcon}>
+                <WhatsAppIcon size={20} />
+              </span>
+              <span class="flex min-w-0 flex-1 flex-col gap-[.15rem]">
+                <span
+                  class="text-[.72rem] font-semibold tracking-[.12em] text-muted uppercase"
+                  >WhatsApp</span
+                >
+                <span
+                  class="text-[.97rem] leading-[1.4] font-medium text-paper wrap-anywhere"
+                  >Escribime y charlamos</span
+                >
+              </span>
+              <Icon name="arrow-up-right" size={18} class={channelArrow} />
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div
+        class={`min-w-0 ${reveal}`}
+        data-reveal
+        style="--reveal-delay: 200ms"
+      >
+        <form
+          class="grid gap-[1.15rem] rounded-[4px] border border-line bg-ink-soft p-[clamp(1.35rem,3vw,2.4rem)]"
+          data-contact-form
+        >
+          <div class="grid gap-[1.15rem] tab:grid-cols-2 tab:gap-4">
+            <div class="flex min-w-0 flex-col gap-2">
+              <label
+                class="text-[.82rem] font-semibold tracking-[.02em] text-paper-soft"
+                for="contact-name">Nombre</label
+              >
+              <input
+                class={fieldClass}
+                id="contact-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Tu nombre"
+                required
+              />
+            </div>
+            <div class="flex min-w-0 flex-col gap-2">
+              <label
+                class="text-[.82rem] font-semibold tracking-[.02em] text-paper-soft"
+                for="contact-email">Email</label
+              >
+              <input
+                class={fieldClass}
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="tu@email.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-2">
+            <label
+              class="text-[.82rem] font-semibold tracking-[.02em] text-paper-soft"
+              for="contact-message">Mensaje</label
+            >
+            <textarea
+              class={`${fieldClass} min-h-[138px] resize-y`}
+              id="contact-message"
+              name="message"
+              rows="5"
+              placeholder="Contame qué necesitás, para cuándo y si ya tenés algo armado."
+              required></textarea>
+          </div>
+
+          <div
+            class="mt-1 flex flex-wrap items-center gap-x-[1.35rem] gap-y-4"
+          >
+            <button
+              class="group/btn inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out tab:w-auto"
+              type="submit"
+              >Enviar mensaje<Icon
+                name="arrow-up-right"
+                class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+              /></button
+            >
+            <p
+              class="max-w-[34ch] shrink grow basis-[190px] text-[.82rem] leading-[1.55] text-muted text-pretty"
+            >
+              El formulario todavía no envía mensajes. Por ahora, <a
+                class="text-paper underline decoration-red decoration-1 underline-offset-[3px] transition-colors duration-300 hover:text-red"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer">escribime por WhatsApp</a
+              >.
+            </p>
+          </div>
+
+          <p
+            class="text-[.86rem] leading-[1.5] text-paper-soft text-pretty [&:not(:empty)]:border-t [&:not(:empty)]:border-line [&:not(:empty)]:pt-[.9rem]"
+            role="status"
+            aria-live="polite"
+            data-form-status
+          >
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const form = document.querySelector("[data-contact-form]");
+    const status = document.querySelector("[data-form-status]");
+    if (!form) return;
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!status) return;
+      status.textContent =
+        "Tu mensaje no se envió: el formulario todavía no está conectado. Escribime por WhatsApp y lo vemos por ahí.";
+    });
+  })();
+</script>

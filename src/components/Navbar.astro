@@ -1,0 +1,221 @@
+---
+import Icon from "./Icon.astro";
+import { WHATSAPP_URL } from "../consts";
+
+const navLinks = [
+  { label: "Sobre mí", href: "/#sobre-mi" },
+  { label: "Servicios", href: "/#servicios" },
+  { label: "Proceso", href: "/#proceso" },
+  { label: "Contacto", href: "/#contacto" },
+];
+
+const mobileLinks = [
+  { label: "Inicio", href: "/#inicio" },
+  ...navLinks,
+];
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-100 h-(--header-h) border-b border-transparent transition-[background-color,border-color] duration-[0.4s] ease-[ease] [&.is-open]:border-line [&.is-open]:bg-ink [&.is-scrolled]:border-line [&.is-scrolled]:bg-ink"
+  data-header
+>
+  <div
+    class="mx-auto flex h-full w-full max-w-[calc(var(--container)+var(--gutter)*2)] items-center justify-between gap-4 px-(--gutter)"
+  >
+    <a
+      class="inline-flex items-baseline font-serif text-[1.45rem] leading-none font-semibold tracking-[-0.015em] whitespace-nowrap text-paper italic"
+      href="/#inicio"
+      aria-label="Tomás Silvetti — Inicio"
+      >Silvetti Dev<span class="ml-[0.05em] not-italic text-red">. {"</>"}</span></a
+    >
+
+    <nav
+      class="hidden items-center gap-[clamp(1.5rem,2.5vw,2.5rem)] lg:flex"
+      aria-label="Navegación principal"
+      data-nav
+    >
+      {
+        navLinks.map((link) => (
+          <a
+            class="relative py-[.4rem] text-[.9rem] font-medium text-paper-soft transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-red after:transition-transform after:duration-400 after:ease-out after:content-[''] hover:text-paper hover:after:scale-x-100 [&.is-active]:text-paper [&.is-active]:after:scale-x-100"
+            href={link.href}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.15rem] py-[.5rem] text-center font-sans text-[.84rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 max-lg:hidden"
+        href="/#contacto">Hablemos</a
+      >
+
+      <button
+        class="group inline-flex min-h-11 cursor-pointer items-center gap-[.65rem] py-1 pr-0 pl-2 text-[.875rem] font-medium tracking-[.01em] text-paper [-webkit-tap-highlight-color:transparent] lg:hidden"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menú"
+        data-menu-toggle
+      >
+        <span data-menu-label>Menú</span>
+        <span
+          class="relative size-[30px] rounded-full border border-line-strong transition-[border-color,background-color] duration-300 group-aria-expanded:border-red group-aria-expanded:bg-[rgba(229,72,63,0.12)] group-hover:border-paper"
+          aria-hidden="true"
+        >
+          <span
+            class="absolute top-1/2 left-1/2 h-px w-2.5 -translate-x-1/2 -translate-y-[calc(50%+2.5px)] bg-paper transition-transform duration-400 ease-out group-aria-expanded:-translate-y-1/2 group-aria-expanded:rotate-45"
+          ></span>
+          <span
+            class="absolute top-1/2 left-1/2 h-px w-2.5 -translate-x-1/2 -translate-y-[calc(50%-2.5px)] bg-paper transition-transform duration-400 ease-out group-aria-expanded:-translate-y-1/2 group-aria-expanded:-rotate-45"
+          ></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="invisible fixed inset-x-0 top-(--header-h) bottom-0 flex translate-y-[-10px] flex-col overflow-y-auto overscroll-contain bg-ink opacity-0 [transition:opacity_.35s_ease,translate_.45s_var(--ease-out),visibility_0s_linear_.45s] [&.is-open]:visible [&.is-open]:translate-y-0 [&.is-open]:opacity-100 [&.is-open]:[transition:opacity_.35s_ease,translate_.45s_var(--ease-out),visibility_0s] lg:hidden"
+    id="mobile-menu"
+    data-menu
+    inert
+    aria-hidden="true"
+  >
+    <nav
+      class="mx-auto flex w-full max-w-[calc(var(--container)+var(--gutter)*2)] flex-1 flex-col px-(--gutter) pt-4 pb-8"
+      aria-label="Navegación móvil"
+    >
+      <ul class="border-t border-line" role="list">
+        {
+          mobileLinks.map((link, index) => (
+            <li
+              class="translate-y-[14px] border-b border-line opacity-0 transition-[opacity,translate] duration-[.45s] ease-out [.is-open_&]:translate-y-0 [.is-open_&]:opacity-100 [.is-open_&]:[transition-delay:calc(.06s+var(--i)*.045s)]"
+              style={`--i:${index}`}
+            >
+              <a
+                class="group/link flex items-center justify-between gap-4 py-[1.05rem] font-serif text-[clamp(1.85rem,8.4vw,2.5rem)] leading-[1.1] font-medium tracking-[-.02em] text-paper italic transition-[color_.3s_ease,padding-left_.4s_var(--ease-out)] hover:pl-2 focus-visible:pl-2"
+                href={link.href}
+              >
+                <span>{link.label}</span>
+                <Icon
+                  name="arrow-up-right"
+                  size={20}
+                  class="flex-none text-red opacity-55 transition-[opacity_.3s_ease,translate_.4s_var(--ease-out)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:opacity-100"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-auto flex flex-col items-start gap-[.35rem] pt-9">
+        <a
+          class="group/sec inline-flex min-h-11 items-center gap-[.45rem] text-[.95rem] font-medium text-paper-soft transition-colors duration-300 hover:text-paper"
+          href="/portfolio/"
+          >Ver portfolio<Icon
+            name="arrow-up-right"
+            size={16}
+            class="flex-none text-red transition-transform duration-350 ease-out group-hover/sec:translate-x-0.5 group-hover/sec:-translate-y-0.5"
+          /></a
+        >
+        <a
+          class="group/sec inline-flex min-h-11 items-center gap-[.45rem] text-[.95rem] font-medium text-paper-soft transition-colors duration-300 hover:text-paper"
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          >Escribime por WhatsApp<Icon
+            name="arrow-up-right"
+            size={16}
+            class="flex-none text-red transition-transform duration-350 ease-out group-hover/sec:translate-x-0.5 group-hover/sec:-translate-y-0.5"
+          /></a
+        >
+        <p class="mt-4 text-[.8rem] tracking-[.02em] text-muted text-pretty">
+          Tomás Silvetti · Desarrollo web
+        </p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const header = document.querySelector("[data-header]");
+    const toggle = document.querySelector("[data-menu-toggle]");
+    const menu = document.querySelector("[data-menu]");
+    const label = document.querySelector("[data-menu-label]");
+    const desktop = window.matchMedia("(min-width: 900px)");
+
+    if (header) {
+      const syncScroll = () =>
+        header.classList.toggle("is-scrolled", window.scrollY > 24);
+      syncScroll();
+      window.addEventListener("scroll", syncScroll, { passive: true });
+    }
+
+    if (header && toggle && menu) {
+      let open = false;
+
+      const setOpen = (next, moveFocus = true) => {
+        open = next;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+        if (label) label.textContent = open ? "Cerrar" : "Menú";
+        menu.classList.toggle("is-open", open);
+        menu.toggleAttribute("inert", !open);
+        menu.setAttribute("aria-hidden", String(!open));
+        header.classList.toggle("is-open", open);
+        document.body.classList.toggle("overflow-hidden", open);
+
+        if (!moveFocus) return;
+        if (open) {
+          requestAnimationFrame(() =>
+            menu.querySelector("a")?.focus({ preventScroll: true }),
+          );
+        } else {
+          toggle.focus({ preventScroll: true });
+        }
+      };
+
+      toggle.addEventListener("click", () => setOpen(!open));
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setOpen(false, false));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && open) setOpen(false);
+      });
+      desktop.addEventListener("change", (event) => {
+        if (event.matches && open) setOpen(false, false);
+      });
+    }
+
+    const links = Array.from(
+      document.querySelectorAll('[data-nav] a[href*="#"]'),
+    )
+      .map((link) => ({
+        link,
+        url: new URL(link.getAttribute("href") ?? "", window.location.href),
+      }))
+      .filter(({ url }) => url.pathname === window.location.pathname);
+    const sections = links
+      .map(({ url }) => document.querySelector(url.hash))
+      .filter(Boolean);
+
+    if ("IntersectionObserver" in window && sections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const id = `#${entry.target.id}`;
+            links.forEach(({ link, url }) =>
+              link.classList.toggle("is-active", url.hash === id),
+            );
+          }
+        },
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      sections.forEach((section) => observer.observe(section));
+    }
+  })();
+</script>

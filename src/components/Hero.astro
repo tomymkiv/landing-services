@@ -1,0 +1,101 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<section
+  class="relative flex min-h-svh overflow-clip bg-ink"
+  id="inicio"
+  aria-labelledby="hero-title"
+>
+  <div
+    class="pointer-events-none absolute inset-0 overflow-hidden"
+    aria-hidden="true"
+  >
+    <div
+      class="absolute top-[clamp(-360px,-24vw,-150px)] right-[clamp(-340px,-20vw,-110px)] aspect-square w-[clamp(440px,64vw,940px)] animate-ember-breathe rounded-full bg-[radial-gradient(closest-side,rgba(245,160,82,0.68),rgba(229,72,63,0.36)_42%,rgba(229,72,63,0)_72%)] blur-[8px]"
+    >
+    </div>
+    <div
+      class="absolute bottom-[-34%] left-[-26%] aspect-square w-[clamp(340px,48vw,700px)] rounded-full bg-[radial-gradient(closest-side,rgba(201,40,43,0.3),rgba(125,22,24,0.12)_48%,rgba(125,22,24,0)_74%)] blur-[8px]"
+    >
+    </div>
+    <div
+      class="absolute top-0 bottom-0 left-1/2 w-[min(100%,calc(var(--container)+var(--gutter)*2))] -translate-x-1/2 opacity-65 [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_86%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_86%,transparent)] before:absolute before:inset-x-(--gutter) before:inset-y-0 before:border-r before:border-line before:bg-[linear-gradient(to_right,var(--line)_1px,transparent_1px)] before:content-[''] before:[background-size:calc(100%/4)_100%] lg:before:[background-size:calc(100%/12)_100%]"
+    >
+    </div>
+  </div>
+
+  <div
+    class="relative z-1 mx-auto flex min-h-svh w-full max-w-[calc(var(--container)+var(--gutter)*2)] flex-col gap-[clamp(2rem,5vh,3.5rem)] px-(--gutter) pt-[calc(var(--header-h)+clamp(2.25rem,6vh,4.25rem))] pb-[clamp(1.5rem,3.5vh,2.5rem)]"
+  >
+  <h1 class="text-[#ccca]">Desarrollo de landing pages</h1>
+    <h2
+      class="max-w-full text-[clamp(2.9rem,12vw,4.6rem)] leading-[0.95] font-extralight tracking-[-0.04em] text-paper sm:text-[clamp(4rem,10.4vw,7.4rem)] lg:text-[clamp(4.2rem,9.6vw,7.6rem)] lg:leading-[0.92]"
+      id="hero-title"
+    >
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise uppercase [animation-delay:80ms]"
+          >Sitios web</span
+        ></span
+      >
+      <span
+        class="block overflow-hidden pb-[0.2em] -mb-[0.2em] lg:pl-[0.55em]"
+        ><span
+          class="inline-block animate-hero-rise font-serif font-medium italic tracking-[-0.025em] [animation-delay:200ms]"
+          > que trabajan </span
+        ></span
+      >
+      <span
+        class="block overflow-hidden pb-[0.2em] -mb-[0.2em] lg:whitespace-nowrap"
+        ><span
+          class="inline-block animate-hero-rise [animation-delay:320ms]"
+          ><span class="uppercase">para tu</span>{" "}<em
+            class="font-serif font-medium tracking-[-0.025em] text-red italic"
+            >negocio</em
+          ></span
+        ></span
+      >
+    </h2>
+
+    <div
+      class="mt-auto xl:mt-[8rem] flex flex-col gap-[1.35rem] lg:flex-row lg:items-end lg:justify-between lg:gap-10"
+    >
+      <div class="animate-hero-fade [animation-delay:550ms]">
+        <!-- REEMPLAZAR: descripción breve del hero (2 líneas) -->
+        <p
+          class="max-w-[46ch] text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.65] text-paper-soft text-pretty"
+        >
+          Diseño y desarrollo sitios web rápidos, claros y a medida para que tu
+          negocio se encuentre y se recuerde.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3 max-xs:flex-col max-xs:items-stretch">
+          <a
+            class="group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out max-xs:w-full"
+            href="#contacto"
+            >Hablemos de tu proyecto<Icon
+              name="arrow-up-right"
+              class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+            /></a
+          >
+          <a
+            class="group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-line-strong bg-transparent px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-paper transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:border-paper hover:bg-[rgba(244,239,232,0.06)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out max-xs:w-full"
+            href="/portfolio/"
+            >Ver portfolio<Icon
+              name="arrow-right"
+              class="group-hover/btn:translate-x-1"
+            /></a
+          >
+        </div>
+      </div>
+
+      <p
+        class="inline-flex animate-hero-fade items-center gap-[.6rem] self-start text-[.82rem] font-medium tracking-[.02em] text-muted text-pretty [animation-delay:700ms] lg:mr-[4.75rem] lg:flex-none lg:self-end lg:pb-2"
+      >
+        <span
+          class="relative size-[7px] flex-none rounded-full bg-red after:absolute after:-inset-1 after:animate-pulse-ring after:rounded-full after:border after:border-red after:opacity-0 after:content-['']"
+          aria-hidden="true"></span>Disponible para nuevos proyectos
+      </p>
+    </div>
+  </div>
+</section>
