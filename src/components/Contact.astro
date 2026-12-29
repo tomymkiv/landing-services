@@ -1,7 +1,23 @@
 ---
 import Icon from "./Icon.astro";
 import WhatsAppIcon from "./WhatsAppIcon.astro";
-import { EMAIL, WHATSAPP_URL } from "../consts";
+import { EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL } from "../consts";
+
+const serviceLinks = [
+  {
+    label: "Me interesa el servicio de la página web simple",
+    service: "de la página web simple",
+  },
+  {
+    label: "Me interesa el servicio del sitio web completo",
+    service: "del sitio web completo",
+  },
+].map(({ label, service }) => ({
+  label,
+  href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hola Tomás. Me gustaría saber más información acerca del servicio ${service}`,
+  )}`,
+}));
 
 const reveal =
   "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
@@ -21,9 +37,7 @@ const channelArrow =
   id="contacto"
   aria-labelledby="contact-title"
 >
-  <div
-    class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
-  >
+  <div class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)">
     <h2
       class={`text-[clamp(2.25rem,5.4vw,4.75rem)] leading-[1.02] font-light tracking-[-0.035em] text-paper text-balance ${reveal}`}
       id="contact-title"
@@ -31,22 +45,18 @@ const channelArrow =
     >
       <span class="block">Tu próximo cliente</span>
       <span class="block">ya te está buscando.</span>
-      <span class="block font-serif font-medium text-red italic"
-        >Que te encuentre.</span
-      >
+      <span class="block font-serif font-medium text-red italic">
+        Hacé que te encuentre.
+      </span>
     </h2>
 
-    <div
-      class="mt-[clamp(3rem,6vw,5rem)] grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-x-[clamp(3rem,7vw,6.5rem)]"
-    >
+    <div class="mt-[clamp(3rem,6vw,5rem)] grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-x-[clamp(3rem,7vw,6.5rem)]">
       <div
         class={`lg:pt-[.35rem] ${reveal}`}
         data-reveal
         style="--reveal-delay: 120ms"
       >
-        <p
-          class="max-w-[42ch] text-[clamp(1.02rem,1.25vw,1.12rem)] leading-[1.7] text-paper-soft text-pretty"
-        >
+        <p class="max-w-[42ch] text-[clamp(1.02rem,1.25vw,1.12rem)] leading-[1.7] text-paper-soft text-pretty">
           Contame qué necesitás y te respondo a la brevedad. Si preferís algo
           más directo, escribime por WhatsApp y lo vemos por ahí.
         </p>
@@ -61,14 +71,12 @@ const channelArrow =
                 <Icon name="mail" size={20} />
               </span>
               <span class="flex min-w-0 flex-1 flex-col gap-[.15rem]">
-                <span
-                  class="text-[.72rem] font-semibold tracking-[.12em] text-muted uppercase"
-                  >Email</span
-                >
-                <span
-                  class="text-[.97rem] leading-[1.4] font-medium text-paper wrap-anywhere"
-                  >{EMAIL}</span
-                >
+                <span class="text-[.72rem] font-semibold tracking-[.12em] text-muted uppercase">
+                  Email
+                </span>
+                <span class="text-[.97rem] leading-[1.4] font-medium text-paper wrap-anywhere">
+                  {EMAIL}
+                </span>
               </span>
               <Icon name="arrow-up-right" size={18} class={channelArrow} />
             </a>
@@ -84,19 +92,30 @@ const channelArrow =
                 <WhatsAppIcon size={20} />
               </span>
               <span class="flex min-w-0 flex-1 flex-col gap-[.15rem]">
-                <span
-                  class="text-[.72rem] font-semibold tracking-[.12em] text-muted uppercase"
-                  >WhatsApp</span
-                >
-                <span
-                  class="text-[.97rem] leading-[1.4] font-medium text-paper wrap-anywhere"
-                  >Escribime y charlamos</span
-                >
+                <span class="text-[.72rem] font-semibold tracking-[.12em] text-muted uppercase">
+                  WhatsApp
+                </span>
+                <span class="text-[.97rem] leading-[1.4] font-medium text-paper wrap-anywhere">
+                  Escribime y charlamos
+                </span>
               </span>
               <Icon name="arrow-up-right" size={18} class={channelArrow} />
             </a>
           </li>
         </ul>
+        <div class="flex mt-12 gap-3">
+          {serviceLinks.map((link) => (
+            <a
+              class="group/btn inline-flex min-h-[50px] w-full cursor-pointer items-center justify-between gap-4 rounded-full border border-transparent bg-red-strong px-[1.35rem] py-[.8rem] text-left font-sans text-[.88rem] leading-[1.3] font-semibold tracking-[.005em] text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{link.label}</span>
+              <WhatsAppIcon size={20} class="flex-none" />
+            </a>
+          ))}
+        </div>
       </div>
 
       <div
@@ -112,8 +131,10 @@ const channelArrow =
             <div class="flex min-w-0 flex-col gap-2">
               <label
                 class="text-[.82rem] font-semibold tracking-[.02em] text-paper-soft"
-                for="contact-name">Nombre</label
+                for="contact-name"
               >
+                Nombre
+              </label>
               <input
                 class={fieldClass}
                 id="contact-name"
@@ -127,8 +148,10 @@ const channelArrow =
             <div class="flex min-w-0 flex-col gap-2">
               <label
                 class="text-[.82rem] font-semibold tracking-[.02em] text-paper-soft"
-                for="contact-email">Email</label
+                for="contact-email"
               >
+                Email
+              </label>
               <input
                 class={fieldClass}
                 id="contact-email"
@@ -144,37 +167,42 @@ const channelArrow =
           <div class="flex min-w-0 flex-col gap-2">
             <label
               class="text-[.82rem] font-semibold tracking-[.02em] text-paper-soft"
-              for="contact-message">Mensaje</label
+              for="contact-message"
             >
+              Mensaje
+            </label>
             <textarea
               class={`${fieldClass} min-h-[138px] resize-y`}
               id="contact-message"
               name="message"
               rows="5"
               placeholder="Contame qué necesitás, para cuándo y si ya tenés algo armado."
-              required></textarea>
+              required
+            ></textarea>
           </div>
 
-          <div
-            class="mt-1 flex flex-wrap items-center gap-x-[1.35rem] gap-y-4"
-          >
+          <div class="mt-1 flex flex-wrap items-center gap-x-[1.35rem] gap-y-4">
             <button
               class="group/btn inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out tab:w-auto"
               type="submit"
-              >Enviar mensaje<Icon
+            >
+              Enviar mensaje
+              <Icon
                 name="arrow-up-right"
                 class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-              /></button
-            >
-            <p
-              class="max-w-[34ch] shrink grow basis-[190px] text-[.82rem] leading-[1.55] text-muted text-pretty"
-            >
-              El formulario todavía no envía mensajes. Por ahora, <a
+              />
+            </button>
+            <p class="max-w-[34ch] shrink grow basis-[190px] text-[.82rem] leading-[1.55] text-muted text-pretty">
+              El formulario todavía no envía mensajes. Por ahora,{" "}
+              <a
                 class="text-paper underline decoration-red decoration-1 underline-offset-[3px] transition-colors duration-300 hover:text-red"
                 href={WHATSAPP_URL}
                 target="_blank"
-                rel="noopener noreferrer">escribime por WhatsApp</a
-              >.
+                rel="noopener noreferrer"
+              >
+                escribime por WhatsApp
+              </a>
+              .
             </p>
           </div>
 
@@ -183,8 +211,7 @@ const channelArrow =
             role="status"
             aria-live="polite"
             data-form-status
-          >
-          </p>
+          ></p>
         </form>
       </div>
     </div>
