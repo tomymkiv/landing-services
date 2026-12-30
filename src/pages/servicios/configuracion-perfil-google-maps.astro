@@ -1,0 +1,54 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import PageHero from "../../components/PageHero.astro";
+import Icon from "../../components/Icon.astro";
+import Footer from "../../components/Footer.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+
+const primaryBtn =
+  "group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out";
+---
+
+<Layout
+  title="Configuración de Google Business Profile | Silvetti Dev"
+  description="Configuración de tu perfil de Google Maps para que encuentren tu negocio y entiendan qué hacés, tus horarios y cómo contactarte."
+>
+  <Navbar />
+  <main id="contenido" class="focus:outline-none" tabindex="-1">
+    <PageHero keyword="Tu ficha de Google Maps debe acompañar tu presencia">
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
+        <span class="inline-block animate-hero-rise uppercase [animation-delay:80ms]">
+          Configuración de
+        </span>
+      </span>
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]">
+        <span class="inline-block animate-hero-rise font-serif font-medium italic tracking-[-0.025em] [animation-delay:200ms]">
+          Google Business Profile.
+        </span>
+      </span>
+      <p
+        class="max-w-[46ch] text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.65] text-paper-soft text-pretty"
+        slot="description"
+      >
+        Configurá tu ficha de Google Maps para que las personas encuentren tu
+        negocio y entiendan de un vistazo quién sos, qué hacés, tus horarios y
+        cómo contactarte.
+      </p>
+      <div slot="actions" class={`mt-2 ${reveal}`} data-reveal>
+        <a class={primaryBtn} href="/#contacto">
+          Hablemos de tu ficha de Google
+          <Icon
+            name="arrow-up-right"
+            class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+          />
+        </a>
+      </div>
+    </PageHero>
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import PageHero from "../components/PageHero.astro";
+import About from "../components/About.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+---
+
+<Layout
+  title="Quien está detrás — Silvetti Dev"
+  description="Conocé a Tomás Silvetti, desarrollador web y estudiante universitario. Diseño y desarrollo sitios claros, rápidos y a medida para tu negocio."
+>
+  <Navbar />
+  <main id="contenido" class="focus:outline-none" tabindex="-1">
+    <PageHero keyword="Desarrollador encargado de entregar los servicios" scrollHint>
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise uppercase [animation-delay:80ms]"
+          >Sobre</span
+        ></span
+      >
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise font-serif font-medium italic tracking-[-0.025em] [animation-delay:200ms]"
+          >mí.</span
+        ></span
+      >
+      <p class="max-w-[46ch] text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.65] text-paper-soft text-pretty" slot="description">
+        Conocé quién está detrás de cada sitio: formación y enfoque para que tu negocio tenga la presencia digital que merece.
+      </p>
+    </PageHero>
+    <About />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

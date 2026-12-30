@@ -3,10 +3,10 @@ import Icon from "./Icon.astro";
 import { WHATSAPP_URL } from "../consts";
 
 const navLinks = [
-  { label: "Sobre mí", href: "/#sobre-mi" },
-  { label: "Servicios", href: "/#servicios" },
-  { label: "Proceso", href: "/#proceso" },
-  { label: "Contacto", href: "/#contacto" },
+  { label: "Sobre mí", href: "/about" },
+  { label: "Servicios", href: "/servicios" },
+  // { label: "Proceso", href: "/#proceso" },
+  // { label: "Contacto", href: "/#contacto" },
 ];
 
 const mobileLinks = [
@@ -113,7 +113,7 @@ const mobileLinks = [
       <div class="mt-auto flex flex-col items-start gap-[.35rem] pt-9">
         <a
           class="group/sec inline-flex min-h-11 items-center gap-[.45rem] text-[.95rem] font-medium text-paper-soft transition-colors duration-300 hover:text-paper"
-          href="/portfolio/"
+          href="/#portfolio"
           >Ver portfolio<Icon
             name="arrow-up-right"
             size={16}

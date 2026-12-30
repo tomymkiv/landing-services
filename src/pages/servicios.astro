@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import PageHero from "../components/PageHero.astro";
+import Benefits from "../components/Benefits.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { services } from "../services";
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+---
+
+<Layout
+  title="Desarrollo de landing pages | Servicios ofrecidos"
+  description="Elegí el servicio que más te convenga: desde una simple página donde captás la atención de tus clientes hasta un sitio web completo con todos tus servicios detallados."
+>
+  <Navbar />
+  <main id="contenido" class="focus:outline-none" tabindex="-1">
+    <PageHero keyword="Diseño y construcción de landing pages, pero hay más..." scrollHint>
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise uppercase [animation-delay:80ms]"
+          >Servicios</span
+        ></span
+      >
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise font-serif font-medium italic tracking-[-0.025em] [animation-delay:200ms]"
+          >a tu medida.</span
+        ></span
+      >
+      <p slot="description" class="max-w-[46ch] text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.65] text-paper-soft text-pretty">
+        Acá podés ver el contenido que puede ayudarte a conseguir una fuerte presencia online y a conseguir más clientes por consecuencia. Desde páginas web simples y sitios completos hasta la configuración de
+        tu perfil de Google Maps y el mantenimiento de tu sitio: elegí el
+        servicio que mejor se adapta a tu negocio.
+      </p>
+    </PageHero>
+    <section
+      class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+      aria-label="Listado de servicios"
+    >
+      <div
+        class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+      >
+        <ul class="border-t border-line" role="list">
+          {
+            services.map((service, index) => (
+              <li
+                class={`group/service border-b border-line py-[1.6rem] lg:py-[1.9rem] ${reveal}`}
+                data-reveal
+                style={`--reveal-delay: ${index * 90}ms`}
+              >
+                <div class="grid grid-cols-[44px_minmax(0,1fr)] gap-x-4 lg:grid-cols-[64px_minmax(0,1fr)] lg:gap-x-5">
+                  <span
+                    class="pt-[.16rem] font-serif text-[1.45rem] leading-[1.2] font-medium text-red italic lg:text-[1.7rem]"
+                    aria-hidden="true"
+                  >
+                    {service.number}
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap gap-3">
+                      {service.recommended && (
+                        <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-red/40 bg-[rgba(229,72,63,0.1)] px-4 py-1.5 text-[.72rem] font-semibold tracking-[.12em] text-red uppercase">
+                          <span
+                            class="size-1.5 rounded-full bg-red"
+                            aria-hidden="true"
+                          />
+                          Recomendado
+                        </span>
+                      )}
+                      {service.cheapOption && (
+                        <span class="mb-4 inline-flex items-center gap-2 rounded-full border border-green-400/40 bg-[rgba(29,222,63,0.1)] px-4 py-1.5 text-[.72rem] font-semibold tracking-[.12em] text-green-500 uppercase">
+                          <span
+                            class="size-1.5 rounded-full bg-green-500"
+                            aria-hidden="true"
+                          />
+                          Opción económica
+                        </span>
+                      )}
+                    </div>
+                    <h2 class="text-[1.15rem] leading-[1.35] font-medium tracking-[-.01em] text-paper lg:text-[1.22rem]">
+                      {service.title}
+                    </h2>
+                    <p class="mt-[.45rem] max-w-[54ch] text-[.95rem] leading-[1.68] text-muted text-pretty">
+                      {service.description}
+                    </p>
+                    <a
+                      class="mt-4 inline-flex items-center gap-[.45rem] text-[.92rem] font-medium text-paper-soft transition-colors duration-300 hover:text-paper bg-red-500/80 p-4 rounded-full xl:bg-transparent xl:p-0.5"
+                      href={service.href}
+                    >
+                      Conocer más
+                      <span
+                        class="text-[#ccc] transition-transform duration-350 ease-out group-hover/service:translate-x-0.5"
+                        aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <Benefits />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

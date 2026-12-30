@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import whyImage from "@/assets/imagen-plantilla.webp";
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+---
+
+<section
+  class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+  id="por-que-paginas-web"
+  aria-labelledby="why-web-title"
+>
+  <div
+    class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+  >
+    <div
+      class="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-x-[clamp(2.5rem,6vw,5rem)]"
+    >
+      <div>
+        <h2
+          class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+          id="why-web-title"
+          data-reveal
+        >
+          <span class="block">¿Por qué</span>
+          <span class="block font-serif font-medium text-red italic"
+            >páginas web?</span
+          >
+        </h2>
+        <!-- REEMPLAZAR: explicación sobre por qué se realiza este trabajo -->
+        <p
+          class={`mt-6 max-w-[60ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty ${reveal}`}
+          data-reveal
+          style="--reveal-delay: 120ms"
+        >
+          Los sitios web son herramientas muy poderosas y pocas personas saben
+          su potencial. Podés mostrar tus habilidades, experiencia, incluir
+          imágenes y/o videos de tu trabajo, sí, pero también podés complementar
+          tu ficha de Google Maps con un sitio web y solo con eso podés marcar
+          una gran diferencia frente a tu competencia.
+        </p>
+      </div>
+
+      <div class={`relative ${reveal}`} data-reveal style="--reveal-delay: 200ms">
+        <figure
+          class="relative mx-auto w-full max-w-[520px] -rotate-2 rounded-[1.6rem] border-[6px] border-paper bg-paper shadow-[0_28px_60px_-24px_rgba(0,0,0,0.85)] transition-transform duration-500 ease-out hover:rotate-0"
+        >
+          <Image
+            class="aspect-[4/3] w-full rounded-[1.1rem] object-cover"
+            src={whyImage}
+            alt="Persona trabajando en el diseño de un sitio web"
+            loading="lazy"
+            decoding="async"
+          />
+          <!-- <figcaption
+            class="absolute -bottom-4 left-5 inline-flex items-center rounded-xl border border-line bg-paper px-4 py-1.5 text-[.82rem] font-bold tracking-[.04em] text-red shadow-[0_10px_24px_-12px_rgba(0,0,0,0.7)]"
+          >
+            01 / 01
+          </figcaption> -->
+        </figure>
+        <p class="mt-5 text-xs">Esta imagen pertenece a un ejemplo.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  keyword: string;
+  scrollHint?: boolean;
+}
+
+const { keyword, scrollHint = false } = Astro.props;
+---
+
+<section
+  class="relative flex min-h-svh overflow-clip bg-ink"
+  aria-labelledby="page-hero-title"
+>
+  <div
+    class="pointer-events-none absolute inset-0 overflow-hidden"
+    aria-hidden="true"
+  >
+    <div
+      class="absolute inset-0 bg-[linear-gradient(to_right,rgba(244,239,232,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(244,239,232,0.06)_1px,transparent_1px)] bg-[size:clamp(48px,5vw,72px)_clamp(48px,5vw,72px)]"
+    >
+    </div>
+    <div
+      class="absolute top-[clamp(-360px,-24vw,-150px)] right-[clamp(-340px,-20vw,-110px)] aspect-square w-[clamp(440px,64vw,940px)] animate-ember-breathe rounded-full bg-[radial-gradient(closest-side,rgba(245,160,82,0.68),rgba(229,72,63,0.36)_42%,rgba(229,72,63,0)_72%)] blur-[8px]"
+    >
+    </div>
+    <div
+      class="absolute bottom-[-34%] left-[-26%] aspect-square w-[clamp(340px,48vw,700px)] rounded-full bg-[radial-gradient(closest-side,rgba(201,40,43,0.3),rgba(125,22,24,0.12)_48%,rgba(125,22,24,0)_74%)] blur-[8px]"
+    >
+    </div>
+    <div
+      class="absolute top-0 bottom-0 left-1/2 w-[min(100%,calc(var(--container)+var(--gutter)*2))] -translate-x-1/2 opacity-65 [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_86%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_86%,transparent)] before:absolute before:inset-x-(--gutter) before:inset-y-0 before:border-r before:border-line before:bg-[linear-gradient(to_right,var(--line)_1px,transparent_1px)] before:content-[''] before:[background-size:calc(100%/4)_100%] lg:before:[background-size:calc(100%/12)_100%]"
+    >
+    </div>
+  </div>
+
+  <div
+    class="relative z-1 mx-auto flex min-h-svh w-full max-w-[calc(var(--container)+var(--gutter)*2)] flex-col justify-center gap-[clamp(1.5rem,4vh,2.75rem)] px-(--gutter) pt-[calc(var(--header-h)+clamp(2.25rem,6vh,4.25rem))] pb-[clamp(1.5rem,3.5vh,2.5rem)]"
+  >
+    <h1 class="text-[#ccca]">{keyword}</h1>
+    <h2
+      class="max-w-full text-[clamp(2.9rem,12vw,4.6rem)] leading-[0.95] font-extralight tracking-[-0.04em] text-paper [overflow-wrap:break-word] sm:text-[clamp(4rem,10.4vw,7.4rem)] lg:text-[clamp(4.2rem,9.6vw,7.6rem)] lg:leading-[0.92]"
+      id="page-hero-title"
+    >
+      <slot />
+    </h2>
+    <div
+      class="max-w-[46ch] animate-hero-fade text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.65] text-paper-soft text-pretty [animation-delay:420ms]"
+    >
+      <slot name="description" />
+    </div>
+    {
+      Astro.slots.has("actions") && (
+        <div class="animate-hero-fade [animation-delay:520ms]">
+          <slot name="actions" />
+        </div>
+      )
+    }
+  </div>
+
+  {
+    scrollHint && (
+      <div
+        class="pointer-events-none absolute bottom-6 left-1/2 z-2 -translate-x-1/2"
+        aria-hidden="true"
+      >
+        <span class="inline-flex animate-scroll-hint text-red drop-shadow-[0_6px_12px_rgba(229,72,63,0.45)]">
+          <Icon name="arrow-down" size={34} />
+        </span>
+      </div>
+    )
+  }
+</section>

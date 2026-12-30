@@ -29,6 +29,7 @@
   --animate-hero-fade: hero-fade 0.9s var(--ease-out) both;
   --animate-ember-breathe: ember-breathe 14s ease-in-out infinite alternate;
   --animate-pulse-ring: pulse-ring 2.8s ease-out infinite;
+  --animate-scroll-hint: scroll-hint 1.8s ease-in-out infinite;
 }
 
 @font-face {
@@ -101,6 +102,18 @@
   to {
     opacity: 1;
     transform: scale(1.05);
+  }
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(-6px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
   }
 }
 
