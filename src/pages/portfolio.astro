@@ -53,9 +53,7 @@ const roundBtn =
     {
       projects.map((project, projectIndex) => {
         const total = project.images.length;
-        const middle = Math.floor(total / 2);
-        const offsetFor = (index: number, active: number) =>
-          ((index - active + total + middle) % total) - middle;
+        const cover = project.images[0];
 
         return (
           <section
@@ -64,96 +62,77 @@ const roundBtn =
             aria-labelledby={`project-${project.slug}`}
           >
             <div class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)">
-              <div class="grid items-center gap-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-                <div>
-                  <p
-                    class={`mb-5 inline-flex items-center gap-2 rounded-full border border-red/40 bg-[rgba(229,72,63,0.1)] px-4 py-1.5 text-[.72rem] font-semibold tracking-[.12em] text-red uppercase ${reveal}`}
-                    data-reveal
+              <article
+                class={`overflow-hidden rounded-[14px] border border-line bg-ink-soft p-[clamp(1rem,2vw,1.75rem)] ${reveal}`}
+                data-reveal
+              >
+                <div class="grid items-center gap-[clamp(1.75rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+                  <button
+                    type="button"
+                    class="group relative block w-full cursor-pointer overflow-hidden rounded-[10px] border border-line bg-ink text-left focus-visible:outline-offset-4"
+                    data-open-slider
+                    aria-label={`Abrir galería de imágenes de ${project.title}`}
                   >
-                    <span class="size-1.5 rounded-full bg-red" aria-hidden="true" />
-                    Proyecto {String(projectIndex + 1).padStart(2, "0")}
-                  </p>
-                  <h2
-                    class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
-                    id={`project-${project.slug}`}
-                    data-reveal
-                  >
-                    <span class="block">{project.title}</span>
-                    <span class="block font-serif font-medium text-red italic">
-                      {project.subtitle}
+                    <Image
+                      src={cover.src}
+                      alt={cover.alt}
+                      widths={[600, 900, 1200]}
+                      sizes="(min-width: 1024px) 460px, 92vw"
+                      class="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      loading="eager"
+                      decoding="async"
+                    />
+                    <span
+                      class="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-ink/75 px-3 py-1.5 text-[.72rem] font-semibold tracking-[.1em] text-paper backdrop-blur-sm"
+                      aria-hidden="true"
+                    >
+                      <span class="text-red">01</span> / {String(total).padStart(2, "0")}
                     </span>
-                  </h2>
-                  <p
-                    class={`mt-6 max-w-[46ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty ${reveal}`}
-                    data-reveal
-                    style="--reveal-delay: 120ms"
-                  >
-                    {project.description}
-                  </p>
-                  <ul
-                    class={`mt-7 flex flex-wrap gap-2 ${reveal}`}
-                    data-reveal
-                    style="--reveal-delay: 180ms"
-                    role="list"
-                  >
-                    {project.tags.map((tag) => (
-                      <li class="rounded-full border border-line px-3.5 py-1.5 text-[.78rem] font-medium tracking-[.01em] text-paper-soft">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                  <div class={`mt-9 ${reveal}`} data-reveal style="--reveal-delay: 240ms">
-                    <a class={primaryBtn} href={withBase("/#contacto")}>
-                      Quiero un sitio así
-                      <Icon
-                        name="arrow-up-right"
-                        class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-                      />
-                    </a>
+                    <span
+                      class="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-paper px-3.5 py-2 text-[.76rem] font-semibold tracking-[.02em] text-ink shadow-[0_14px_28px_-16px_rgba(0,0,0,0.9)] transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      <Icon name="search" size={14} />
+                      Ampliar
+                    </span>
+                  </button>
+
+                  <div class="lg:pr-[clamp(0rem,1.5vw,1.25rem)]">
+                    <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-red/40 bg-[rgba(229,72,63,0.1)] px-4 py-1.5 text-[.72rem] font-semibold tracking-[.12em] text-red uppercase">
+                      <span class="size-1.5 rounded-full bg-red" aria-hidden="true" />
+                      Proyecto {String(projectIndex + 1).padStart(2, "0")}
+                    </p>
+                    <h2
+                      class="text-[clamp(2.1rem,4.6vw,3.8rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance"
+                      id={`project-${project.slug}`}
+                    >
+                      <span class="block">{project.title}</span>
+                      <span class="block font-serif font-medium text-red italic">
+                        {project.subtitle}
+                      </span>
+                    </h2>
+                    <p class="mt-5 max-w-[52ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty">
+                      {project.description}
+                    </p>
+                    <ul class="mt-6 flex flex-wrap gap-2" role="list">
+                      {project.tags.map((tag) => (
+                        <li class="rounded-full border border-line px-3.5 py-1.5 text-[.78rem] font-medium tracking-[.01em] text-paper-soft">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="mt-8">
+                      <a class={primaryBtn} href={withBase("/#contacto")}>
+                        Quiero un sitio así
+                        <Icon
+                          name="arrow-up-right"
+                          class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                        />
+                      </a>
+                    </div>
                   </div>
                 </div>
-
-                <div class={reveal} data-reveal style="--reveal-delay: 160ms">
-                  <div
-                    class="relative h-[clamp(300px,34vw,470px)]"
-                    data-slider-stage
-                    style="perspective: 1200px"
-                  >
-                    {project.images.map((image, index) => {
-                      const offset = offsetFor(index, 0);
-                      return (
-                        <button
-                          type="button"
-                          class="polaroid absolute top-1/2 left-1/2 w-[min(72%,360px)] cursor-zoom-in rounded-[6px] bg-paper p-[clamp(.55rem,1.2vw,.85rem)] pb-[clamp(1.35rem,2.2vw,1.75rem)] text-left shadow-[0_30px_60px_-24px_rgba(0,0,0,0.95)] focus-visible:outline-offset-4"
-                          data-slide
-                          data-index={index}
-                          aria-label={`Ampliar imagen: ${image.caption}`}
-                          style={`transform: translate(-50%, -50%) translate(${offset * 62}%, ${offset === 0 ? 0 : 16}px) rotate(${offset * 5}deg) scale(${offset === 0 ? 1 : 0.9}); z-index: ${10 - Math.abs(offset)};`}
-                        >
-                          <span class="block aspect-[4/3] overflow-hidden rounded-[2px] bg-ink">
-                            <Image
-                              src={image.src}
-                              alt={image.alt}
-                              widths={[400, 600, 800]}
-                              sizes="(min-width: 1024px) 360px, 72vw"
-                              class="h-full w-full object-cover object-top"
-                              loading="eager"
-                              decoding="async"
-                            />
-                          </span>
-                          <span class="mt-2.5 block text-[.68rem] leading-none font-semibold tracking-[.16em] text-ink/70 uppercase">
-                            {image.caption}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <p class="mt-5 max-w-[34ch] text-[.82rem] leading-[1.5] text-muted text-pretty">
-                    Hacé click en una foto para ampliarla y deslizar entre las imágenes.
-                  </p>
-                </div>
-              </div>
+              </article>
             </div>
 
             <dialog
@@ -241,13 +220,8 @@ const roundBtn =
     background: transparent;
   }
 
-  .polaroid {
+  [data-open-slider] {
     -webkit-tap-highlight-color: transparent;
-    transition: filter 0.3s ease;
-  }
-
-  .polaroid:hover {
-    filter: brightness(1.04);
   }
 
   [data-lightbox-track] {
@@ -264,12 +238,14 @@ const roundBtn =
     if (root.dataset.ready) return;
     root.dataset.ready = "1";
 
-    const stage = root.querySelector("[data-slider-stage]");
-    const cards = Array.from(root.querySelectorAll("[data-slide]"));
+    const trigger = root.querySelector("[data-open-slider]");
     const dialog = root.querySelector("[data-lightbox]");
-    if (!stage || !cards.length || !dialog) return;
+    const slides = dialog
+      ? Array.from(dialog.querySelectorAll("[data-lightbox-slide]"))
+      : [];
+    if (!trigger || !dialog || !slides.length) return;
 
-    const total = cards.length;
+    const total = slides.length;
     const viewport = dialog.querySelector("[data-lightbox-viewport]");
     const track = dialog.querySelector("[data-lightbox-track]");
     const counter = dialog.querySelector("[data-lightbox-counter]");
@@ -310,11 +286,7 @@ const roundBtn =
       }
     };
 
-    stage.addEventListener("click", (event) => {
-      const card = event.target.closest("[data-slide]");
-      if (!card) return;
-      openBox(Number(card.dataset.index));
-    });
+    trigger.addEventListener("click", () => openBox(0));
 
     dialog.addEventListener("close", () => {
       document.documentElement.classList.remove("overflow-hidden");
