@@ -5,6 +5,7 @@ import PageHero from "../../components/PageHero.astro";
 import Icon from "../../components/Icon.astro";
 import Footer from "../../components/Footer.astro";
 import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import { withBase } from "../../paths";
 
 const reveal =
   "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
@@ -39,7 +40,7 @@ const primaryBtn =
           caso de ser necesario) y actualizaciones técnicas.
       </p>
       <div slot="actions" class={`mt-2 ${reveal}`} data-reveal>
-        <a class={primaryBtn} href="/#contacto">
+        <a class={primaryBtn} href={withBase("/#contacto")}>
           Hablemos de tu proyecto
           <Icon
             name="arrow-up-right"

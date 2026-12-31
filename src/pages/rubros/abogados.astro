@@ -9,6 +9,7 @@ import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
 import { WHATSAPP_NUMBER } from "../../consts";
 import { rubros } from "../../rubros";
 import { services } from "../../services";
+import { withBase } from "../../paths";
 
 const rubro = rubros.find((item) => item.slug === "abogados")!;
 
@@ -223,7 +224,7 @@ const primaryBtn =
         </ul>
 
         <div class={`mt-10 ${reveal}`} data-reveal>
-          <a class={primaryBtn} href="/#contacto">
+          <a class={primaryBtn} href={withBase("/#contacto")}>
             Hablemos de tu proyecto
             <Icon
               name="arrow-up-right"

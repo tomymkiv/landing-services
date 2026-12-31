@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
+import { withBase } from "../paths";
 
 interface Props {
   title: string;
@@ -26,18 +27,18 @@ const { title, description } = Astro.props;
     <meta property="og:site_name" content="Tomás Silvetti" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <ClientRouter/>
     <link
       rel="preload"
-      href="/fonts/manrope-latin.woff2"
+      href={withBase("/fonts/manrope-latin.woff2")}
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/playfair-display-italic-latin.woff2"
+      href={withBase("/fonts/playfair-display-italic-latin.woff2")}
       as="font"
       type="font/woff2"
       crossorigin

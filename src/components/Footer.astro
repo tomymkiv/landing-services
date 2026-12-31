@@ -1,14 +1,15 @@
 ---
 import { EMAIL, WHATSAPP_URL } from "../consts";
+import { withBase } from "../paths";
 
 const sections = [
-  { label: "Inicio", href: "/#inicio" },
-  { label: "Sobre mí", href: "/about" },
-  { label: "Beneficios", href: "/servicios/#beneficios" },
-  { label: "Proceso", href: "/#proceso" },
-  { label: "Contacto", href: "/#contacto" },
-  { label: "Servicios", href: "/servicios/"},
-  { label: "Rubros", href: "/rubros/"},
+  { label: "Inicio", href: withBase("/#inicio") },
+  { label: "Sobre mí", href: withBase("/about") },
+  { label: "Beneficios", href: withBase("/servicios/#beneficios") },
+  { label: "Proceso", href: withBase("/#proceso") },
+  { label: "Contacto", href: withBase("/#contacto") },
+  { label: "Servicios", href: withBase("/servicios/") },
+  { label: "Rubros", href: withBase("/rubros/") },
 ];
 ---
 
@@ -24,7 +25,7 @@ const sections = [
       <div class="col-span-full lg:col-auto">
         <a
           class="inline-flex items-baseline font-serif text-[1.45rem] leading-none font-semibold tracking-[-0.015em] whitespace-nowrap text-paper italic"
-          href="/#inicio"
+          href={withBase("/#inicio")}
           aria-label="Tomás Silvetti — Inicio"
           >Silvetti Dev<span class="ml-[0.05em] not-italic text-red"
             >. {"</>"}</span
@@ -83,7 +84,7 @@ const sections = [
           <li>
             <a
               class="inline-block py-[.3rem] text-[.93rem] text-muted wrap-anywhere transition-colors duration-300 hover:text-paper"
-              href="/#portfolio">Portfolio</a
+              href={withBase("/#portfolio")}>Portfolio</a
             >
           </li>
         </ul>

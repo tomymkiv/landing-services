@@ -1,17 +1,18 @@
 ---
 import Icon from "./Icon.astro";
 import { WHATSAPP_URL } from "../consts";
+import { withBase } from "../paths";
 
 const navLinks = [
-  { label: "Sobre mí", href: "/about" },
-  { label: "Servicios", href: "/servicios" },
-  { label: "Rubros", href: "/rubros"},
-  // { label: "Proceso", href: "/#proceso" },
-  // { label: "Contacto", href: "/#contacto" },
+  { label: "Sobre mí", href: withBase("/about") },
+  { label: "Servicios", href: withBase("/servicios") },
+  { label: "Rubros", href: withBase("/rubros") },
+  // { label: "Proceso", href: withBase("/#proceso") },
+  // { label: "Contacto", href: withBase("/#contacto") },
 ];
 
 const mobileLinks = [
-  { label: "Inicio", href: "/#inicio" },
+  { label: "Inicio", href: withBase("/#inicio") },
   ...navLinks,
 ];
 ---
@@ -25,7 +26,7 @@ const mobileLinks = [
   >
     <a
       class="inline-flex items-baseline font-serif text-[1.45rem] leading-none font-semibold tracking-[-0.015em] whitespace-nowrap text-paper italic"
-      href="/#inicio"
+      href={withBase("/#inicio")}
       aria-label="Tomás Silvetti — Inicio"
       >Silvetti Dev<span class="ml-[0.05em] not-italic text-red">. {"</>"}</span></a
     >
@@ -50,7 +51,7 @@ const mobileLinks = [
     <div class="flex items-center gap-3">
       <a
         class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.15rem] py-[.5rem] text-center font-sans text-[.84rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 max-lg:hidden"
-        href="/#contacto">Hablemos</a
+        href={withBase("/#contacto")}>Hablemos</a
       >
 
       <button
@@ -114,7 +115,7 @@ const mobileLinks = [
       <div class="mt-auto flex flex-col items-start gap-[.35rem] pt-9">
         <a
           class="group/sec inline-flex min-h-11 items-center gap-[.45rem] text-[.95rem] font-medium text-paper-soft transition-colors duration-300 hover:text-paper"
-          href="/#portfolio"
+          href={withBase("/#portfolio")}
           >Ver portfolio<Icon
             name="arrow-up-right"
             size={16}

@@ -23,6 +23,8 @@ if (existsSync(fontSource)) {
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://tomymkiv.github.io",
+  base: "/landing-services",
   vite: {
     plugins: [tailwindcss()],
   },

@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
+import { withBase } from "../paths";
 ---
 
 <Layout
@@ -17,7 +18,7 @@ import Icon from "../components/Icon.astro";
     >
       <a
         class="inline-flex items-baseline font-serif text-[1.45rem] leading-none font-semibold tracking-[-0.015em] whitespace-nowrap text-paper italic"
-        href="/"
+        href={withBase("/")}
         >Silvetti Dev {"</>"}<span class="ml-[0.05em] not-italic text-red"
           >.</span></a
       >
@@ -38,12 +39,12 @@ import Icon from "../components/Icon.astro";
       <div class="mt-9 flex flex-wrap gap-3">
         <a
           class="group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out"
-          href="/"
+          href={withBase("/")}
           >Volver al inicio</a
         >
         <a
           class="group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-line-strong bg-transparent px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-paper transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:border-paper hover:bg-[rgba(244,239,232,0.06)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out"
-          href="/#contacto"
+          href={withBase("/#contacto")}
           >Hablemos de tu proyecto<Icon
             name="arrow-up-right"
             class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
