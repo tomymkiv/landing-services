@@ -1,0 +1,378 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { projects } from "../projects";
+import { withBase } from "../paths";
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+
+const primaryBtn =
+  "group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out";
+
+const roundBtn =
+  "inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-line-strong text-paper transition-[border-color,background-color,translate] duration-300 ease-out hover:border-paper hover:bg-[rgba(244,239,232,0.06)] active:translate-y-0 [&_svg]:size-4";
+---
+
+<Layout
+  title="Portfolio | Sitios web desarrollados por Silvetti Dev"
+  description="Proyectos de diseño y desarrollo web: sitios pensados para que cada negocio se encuentre, se entienda y se recuerde."
+>
+  <Navbar />
+  <main id="contenido" class="focus:outline-none" tabindex="-1">
+    <PageHero
+      keyword="Sitios web desarrollados para negocios y profesionales"
+      scrollHint
+    >
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise uppercase [animation-delay:80ms]"
+          >Portfolio</span
+        ></span
+      >
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise font-serif font-medium italic tracking-[-0.025em] [animation-delay:200ms]"
+          >en acción.</span
+        ></span
+      >
+      <p
+        class="max-w-[46ch] text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.65] text-paper-soft text-pretty"
+        slot="description"
+      >
+        Proyectos reales, con diseño, contenido y estructura pensados para que
+        cada negocio se encuentre, se entienda y se recuerde.
+      </p>
+    </PageHero>
+
+    {
+      projects.map((project, projectIndex) => {
+        const total = project.images.length;
+        const middle = Math.floor(total / 2);
+        const offsetFor = (index: number, active: number) =>
+          ((index - active + total + middle) % total) - middle;
+
+        return (
+          <section
+            class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+            data-project
+            aria-labelledby={`project-${project.slug}`}
+          >
+            <div class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)">
+              <div class="grid items-center gap-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+                <div>
+                  <p
+                    class={`mb-5 inline-flex items-center gap-2 rounded-full border border-red/40 bg-[rgba(229,72,63,0.1)] px-4 py-1.5 text-[.72rem] font-semibold tracking-[.12em] text-red uppercase ${reveal}`}
+                    data-reveal
+                  >
+                    <span class="size-1.5 rounded-full bg-red" aria-hidden="true" />
+                    Proyecto {String(projectIndex + 1).padStart(2, "0")}
+                  </p>
+                  <h2
+                    class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+                    id={`project-${project.slug}`}
+                    data-reveal
+                  >
+                    <span class="block">{project.title}</span>
+                    <span class="block font-serif font-medium text-red italic">
+                      {project.subtitle}
+                    </span>
+                  </h2>
+                  <p
+                    class={`mt-6 max-w-[46ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty ${reveal}`}
+                    data-reveal
+                    style="--reveal-delay: 120ms"
+                  >
+                    {project.description}
+                  </p>
+                  <ul
+                    class={`mt-7 flex flex-wrap gap-2 ${reveal}`}
+                    data-reveal
+                    style="--reveal-delay: 180ms"
+                    role="list"
+                  >
+                    {project.tags.map((tag) => (
+                      <li class="rounded-full border border-line px-3.5 py-1.5 text-[.78rem] font-medium tracking-[.01em] text-paper-soft">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                  <div class={`mt-9 ${reveal}`} data-reveal style="--reveal-delay: 240ms">
+                    <a class={primaryBtn} href={withBase("/#contacto")}>
+                      Quiero un sitio así
+                      <Icon
+                        name="arrow-up-right"
+                        class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                      />
+                    </a>
+                  </div>
+                </div>
+
+                <div class={reveal} data-reveal style="--reveal-delay: 160ms">
+                  <div
+                    class="relative h-[clamp(300px,34vw,470px)]"
+                    data-slider-stage
+                    style="perspective: 1200px"
+                  >
+                    {project.images.map((image, index) => {
+                      const offset = offsetFor(index, 0);
+                      return (
+                        <button
+                          type="button"
+                          class="polaroid absolute top-1/2 left-1/2 w-[min(72%,360px)] cursor-zoom-in rounded-[6px] bg-paper p-[clamp(.55rem,1.2vw,.85rem)] pb-[clamp(1.35rem,2.2vw,1.75rem)] text-left shadow-[0_30px_60px_-24px_rgba(0,0,0,0.95)] focus-visible:outline-offset-4"
+                          data-slide
+                          data-index={index}
+                          aria-label={`Ampliar imagen: ${image.caption}`}
+                          style={`transform: translate(-50%, -50%) translate(${offset * 62}%, ${offset === 0 ? 0 : 16}px) rotate(${offset * 5}deg) scale(${offset === 0 ? 1 : 0.9}); z-index: ${10 - Math.abs(offset)};`}
+                        >
+                          <span class="block aspect-[4/3] overflow-hidden rounded-[2px] bg-ink">
+                            <Image
+                              src={image.src}
+                              alt={image.alt}
+                              widths={[400, 600, 800]}
+                              sizes="(min-width: 1024px) 360px, 72vw"
+                              class="h-full w-full object-cover object-top"
+                              loading="eager"
+                              decoding="async"
+                            />
+                          </span>
+                          <span class="mt-2.5 block text-[.68rem] leading-none font-semibold tracking-[.16em] text-ink/70 uppercase">
+                            {image.caption}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <p class="mt-5 max-w-[34ch] text-[.82rem] leading-[1.5] text-muted text-pretty">
+                    Hacé click en una foto para ampliarla y deslizar entre las imágenes.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <dialog
+              class="lightbox fixed inset-0 m-0 h-svh max-h-none w-screen max-w-none border-0 bg-transparent p-0 text-paper"
+              data-lightbox
+              aria-label={`Galería de imágenes de ${project.title}`}
+            >
+              <div class="relative flex h-full w-full flex-col items-center justify-center bg-[#050404]/92 backdrop-blur-md">
+                <button
+                  type="button"
+                  class="absolute top-4 right-4 z-10 inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-ink-soft/80 text-[1.4rem] leading-none text-paper transition-colors duration-300 hover:border-paper"
+                  data-lightbox-close
+                  aria-label="Cerrar galería"
+                >
+                  ×
+                </button>
+
+                <div
+                  class="w-full touch-none overflow-hidden select-none"
+                  data-lightbox-viewport
+                >
+                  <div class="flex will-change-transform" data-lightbox-track>
+                    {project.images.map((image) => (
+                      <figure
+                        class="flex w-full flex-none flex-col items-center justify-center gap-4 px-4"
+                        data-lightbox-slide
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          widths={[900, 1400]}
+                          sizes="(min-width: 1024px) 78vw, 94vw"
+                          class="pointer-events-none max-h-[76vh] w-auto max-w-full rounded-[4px] object-contain shadow-[0_30px_70px_-20px_rgba(0,0,0,0.9)]"
+                          loading="lazy"
+                          decoding="async"
+                          draggable="false"
+                        />
+                        <figcaption class="text-[.82rem] font-medium tracking-[.02em] text-paper-soft">
+                          {image.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="mt-5 flex items-center gap-5">
+                  <button
+                    type="button"
+                    class={roundBtn}
+                    data-lightbox-prev
+                    aria-label="Imagen anterior"
+                  >
+                    <Icon name="arrow-right" class="rotate-180" />
+                  </button>
+                  <span
+                    class="min-w-[4.5ch] text-center text-[.85rem] font-medium tracking-[.08em] text-paper-soft tabular-nums"
+                    data-lightbox-counter
+                  ></span>
+                  <button
+                    type="button"
+                    class={roundBtn}
+                    data-lightbox-next
+                    aria-label="Imagen siguiente"
+                  >
+                    <Icon name="arrow-right" />
+                  </button>
+                </div>
+              </div>
+            </dialog>
+          </section>
+        );
+      })
+    }
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>
+
+<style>
+  .lightbox[open] {
+    display: flex;
+  }
+
+  .lightbox::backdrop {
+    background: transparent;
+  }
+
+  .polaroid {
+    -webkit-tap-highlight-color: transparent;
+    transition: filter 0.3s ease;
+  }
+
+  .polaroid:hover {
+    filter: brightness(1.04);
+  }
+
+  [data-lightbox-track] {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-lightbox-track].is-dragging {
+    transition: none;
+  }
+</style>
+
+<script is:inline data-astro-rerun>
+  document.querySelectorAll("[data-project]").forEach((root) => {
+    if (root.dataset.ready) return;
+    root.dataset.ready = "1";
+
+    const stage = root.querySelector("[data-slider-stage]");
+    const cards = Array.from(root.querySelectorAll("[data-slide]"));
+    const dialog = root.querySelector("[data-lightbox]");
+    if (!stage || !cards.length || !dialog) return;
+
+    const total = cards.length;
+    const viewport = dialog.querySelector("[data-lightbox-viewport]");
+    const track = dialog.querySelector("[data-lightbox-track]");
+    const counter = dialog.querySelector("[data-lightbox-counter]");
+    const closeBtn = dialog.querySelector("[data-lightbox-close]");
+
+    let boxIndex = 0;
+    let boxDown = false;
+    let boxStartX = 0;
+    let boxDrag = 0;
+
+    const applyBox = (drag = 0) => {
+      track.style.transform =
+        "translateX(calc(" + -boxIndex * 100 + "% + " + drag + "px)) rotate(" + drag * 0.01 + "deg)";
+      if (counter) counter.textContent = boxIndex + 1 + " / " + total;
+    };
+
+    const stepBox = (direction) => {
+      boxIndex = (boxIndex + direction + total) % total;
+      applyBox(0);
+    };
+
+    const openBox = (index) => {
+      boxIndex = Math.max(0, Math.min(total - 1, index));
+      boxDrag = 0;
+      track.classList.remove("is-dragging");
+      applyBox(0);
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+      document.documentElement.classList.add("overflow-hidden");
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    };
+
+    const closeBox = () => {
+      if (typeof dialog.close === "function") dialog.close();
+      else {
+        dialog.removeAttribute("open");
+        document.documentElement.classList.remove("overflow-hidden");
+      }
+    };
+
+    stage.addEventListener("click", (event) => {
+      const card = event.target.closest("[data-slide]");
+      if (!card) return;
+      openBox(Number(card.dataset.index));
+    });
+
+    dialog.addEventListener("close", () => {
+      document.documentElement.classList.remove("overflow-hidden");
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closeBox();
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeBox);
+    dialog.querySelectorAll("[data-lightbox-prev]").forEach((button) => {
+      button.addEventListener("click", () => stepBox(-1));
+    });
+    dialog.querySelectorAll("[data-lightbox-next]").forEach((button) => {
+      button.addEventListener("click", () => stepBox(1));
+    });
+
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") stepBox(1);
+      if (event.key === "ArrowLeft") stepBox(-1);
+    });
+
+    if (viewport) {
+      viewport.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        boxDown = true;
+        boxStartX = event.clientX;
+        boxDrag = 0;
+        viewport.setPointerCapture(event.pointerId);
+      });
+
+      viewport.addEventListener("pointermove", (event) => {
+        if (!boxDown) return;
+        boxDrag = event.clientX - boxStartX;
+        if (boxIndex === 0 && boxDrag > 0) boxDrag *= 0.3;
+        if (boxIndex === total - 1 && boxDrag < 0) boxDrag *= 0.3;
+        track.classList.add("is-dragging");
+        applyBox(boxDrag);
+      });
+
+      const endBoxDrag = (event) => {
+        if (!boxDown) return;
+        boxDown = false;
+        track.classList.remove("is-dragging");
+        const threshold = Math.min(110, (viewport.clientWidth || 600) * 0.12);
+        if (Math.abs(boxDrag) > threshold) {
+          stepBox(boxDrag < 0 ? 1 : -1);
+        } else {
+          applyBox(0);
+        }
+        boxDrag = 0;
+        if (event && viewport.hasPointerCapture && viewport.hasPointerCapture(event.pointerId)) {
+          viewport.releasePointerCapture(event.pointerId);
+        }
+      };
+
+      viewport.addEventListener("pointerup", endBoxDrag);
+      viewport.addEventListener("pointercancel", endBoxDrag);
+    }
+  });
+</script>
