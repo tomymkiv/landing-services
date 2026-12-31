@@ -1,6 +1,6 @@
-import claudiaInicio from "./assets/portfolio_images/landing-claudia/Screenshot 2026-12-31 133447.png";
-import claudiaAreas from "./assets/portfolio_images/landing-claudia/Screenshot 2026-12-31 133500.png";
-import claudiaContacto from "./assets/portfolio_images/landing-claudia/Screenshot 2026-12-31 133521.png";
+import claudiaInicio from "./assets/portfolio_images/landing-claudia/claudia-inicio.webp";
+import claudiaAreas from "./assets/portfolio_images/landing-claudia/claudia-areas.webp";
+import claudiaContacto from "./assets/portfolio_images/landing-claudia/claudia-contacto.webp";
 
 export const projects = [
   {
