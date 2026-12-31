@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import { withBase } from "../paths";
+import manropeLatin from "../assets/fonts/manrope-latin.woff2?url";
+import playfairItalicLatin from "../assets/fonts/playfair-display-italic-latin.woff2?url";
 
 interface Props {
   title: string;
@@ -31,14 +33,14 @@ const { title, description } = Astro.props;
     <ClientRouter/>
     <link
       rel="preload"
-      href={withBase("/fonts/manrope-latin.woff2")}
+      href={manropeLatin}
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href={withBase("/fonts/playfair-display-italic-latin.woff2")}
+      href={playfairItalicLatin}
       as="font"
       type="font/woff2"
       crossorigin
