@@ -4,9 +4,11 @@ import { services } from "../services";
 
 const reveal =
   "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
-
+services.map((ser) => {
+  ser.cheapOption = false;
+  ser.recommended = false;
+});
 ---
-
 
 <section
   class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"

@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import PageHero from "../components/PageHero.astro";
+import Rubros from "../components/Rubros.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+
+// REEMPLAZAR: keyword de /rubros
+const keyword = "Rubros o nichos donde trabajo";
+---
+
+<Layout
+  title={`Rubros | Todo trabajo merece estar estructurado digitalmente`}
+  description="Rubros en los que trabajo: sitios web pensados para las necesidades de cada actividad, con los servicios completos de diseño, desarrollo y presencia en Google."
+>
+  <Navbar />
+  <main id="contenido" class="focus:outline-none" tabindex="-1">
+    <PageHero keyword={keyword} scrollHint>
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise uppercase [animation-delay:80ms]"
+          >Cada rubro tiene</span
+        ></span
+      >
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise font-serif font-medium italic tracking-[-0.025em] [animation-delay:200ms]"
+          >sus necesidades y objetivos</span
+        ></span
+      >
+      <p
+        class="max-w-[46ch] text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.65] text-paper-soft text-pretty"
+        slot="description"
+      >
+        Cada actividad merece un desarrollo adecuado. Acá vas a encontrar los
+        rubros para los que desarrollo sitios web, con los servicios que mejor
+        se adaptan a cada uno.
+      </p>
+    </PageHero>
+    <Rubros showHeading={false} />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

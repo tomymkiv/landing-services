@@ -1,0 +1,60 @@
+---
+import ArgentinaMap from "./ArgentinaMap.astro";
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+
+// REEMPLAZAR: descripción de zonas de cobertura
+const description = "Por el momento, mi servicio se extiende por algunas provincias de Argentina. Acá te lo dejo más claro.";
+
+const provincias = [
+  "Provincia de Buenos Aires",
+  "CABA",
+  "Córdoba",
+  "Mendoza",
+  "Santa Fe",
+];
+---
+
+<section
+  class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+  id="zonas"
+  aria-labelledby="zonas-title"
+>
+  <div
+    class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+  >
+    <div class="grid items-center gap-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-2">
+      <div>
+        <h2
+          class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+          id="zonas-title"
+          data-reveal
+        >
+          <span class="block">Zonas de</span>
+          <span class="block font-serif font-medium text-red italic"
+            >cobertura.</span
+          >
+        </h2>
+        <p
+          class={`mt-6 max-w-[46ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty ${reveal}`}
+          data-reveal
+          style="--reveal-delay: 120ms"
+        >
+          {description}
+        </p>
+        <p
+          class={`mt-8 max-w-[52ch] text-[.95rem] leading-[1.8] text-paper-soft text-pretty ${reveal}`}
+          data-reveal
+          style="--reveal-delay: 180ms"
+        >
+          {provincias.join(" | ")}
+        </p>
+      </div>
+
+      <div class={`mx-auto w-full max-w-[460px] lg:ml-auto ${reveal}`} data-reveal>
+        <ArgentinaMap />
+      </div>
+    </div>
+  </div>
+</section>

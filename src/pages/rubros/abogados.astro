@@ -1,0 +1,239 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import PageHero from "../../components/PageHero.astro";
+import Icon from "../../components/Icon.astro";
+import Footer from "../../components/Footer.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
+import { WHATSAPP_NUMBER } from "../../consts";
+import { rubros } from "../../rubros";
+import { services } from "../../services";
+
+const rubro = rubros.find((item) => item.slug === "abogados")!;
+
+const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hola. Me interesa tener un sitio web para un abogado/servicio jurídico. ¿Me pasás información al respecto?",
+)}`;
+
+const problems = [
+  "Consultas desordenadas y de rubros diferentes al tuyo.",
+  "Clientes que eligen otras opciones por no encontrarte en Google.",
+  "Poca autoridad frente a tu competencia.",
+  "Un perfil en redes o un sitio viejo no transmite la seriedad que se espera de un estudio jurídico.",
+];
+
+const solutions = [
+  "Un sitio claro que presenta tus áreas de práctica y tu experiencia.",
+  "Formulario de consulta y botón de WhatsApp para que te contacten fácil.",
+  "Contenido pensado para que Google te encuentre en las búsquedas correctas.",
+  "Una ficha de Google Maps completa y coherente con tu sitio.",
+  "Un diseño serio y profesional que transmite confianza desde el primer vistazo.",
+];
+
+const reveal =
+  "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
+
+const primaryBtn =
+  "group/btn inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out";
+---
+
+<Layout
+  title={`Sitios web para abogados | Tus clientes te están buscando`}
+  description="Diseño y desarrollo de sitios web para abogados y estudios jurídicos: páginas claras, rápidas y pensadas para que tus clientes te encuentren."
+>
+  <Navbar />
+  <main id="contenido" class="focus:outline-none" tabindex="-1">
+    <PageHero keyword={rubro.keyword} scrollHint>
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span
+          class="inline-block animate-hero-rise uppercase [animation-delay:80ms]"
+          >Abogados</span
+        ></span
+      >
+      <span
+        class="block overflow-hidden pb-[0.2em] -mb-[0.2em] lg:pl-[0.55em]"
+        ><span
+          class="inline-block animate-hero-rise font-serif font-medium italic tracking-[-0.025em] [animation-delay:200ms]"
+          >con presencia</span
+        ></span
+      >
+      <span class="block overflow-hidden pb-[0.2em] -mb-[0.2em]"
+        ><span class="inline-block animate-hero-rise [animation-delay:320ms]"
+          ><span class="uppercase">en</span>{" "}<em
+            class="font-serif font-medium tracking-[-0.025em] text-red italic"
+            >internet</em
+          ></span
+        ></span
+      >
+      <p
+        class="max-w-[46ch] text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.65] text-paper-soft text-pretty"
+        slot="description"
+      >
+        Sitios web pensados para estudios jurídicos: mostrá tus áreas de
+        práctica, tu experiencia y una forma clara de contacto para que nuevos
+        clientes te encuentren y te elijan.
+      </p>
+      <div slot="actions" class="mt-2">
+        <a
+          class={primaryBtn}
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Consultar
+          <WhatsAppIcon />
+        </a>
+      </div>
+    </PageHero>
+
+    <section
+      class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+      aria-labelledby="problemas-title"
+    >
+      <div
+        class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+      >
+        <div class="grid gap-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+          <div>
+            <h2
+              class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+              id="problemas-title"
+              data-reveal
+            >
+              <span class="block">¿Qué problemas surgen</span>
+              <span class="block font-serif font-medium text-red italic"
+                >sin un sitio web?</span
+              >
+            </h2>
+            <p
+              class={`mt-6 max-w-[46ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty ${reveal}`}
+              data-reveal
+              style="--reveal-delay: 120ms"
+            >
+              Lo que un buen sitio web resuelve:
+            </p>
+            <ul
+              class={`mt-6 border-t border-line ${reveal}`}
+              data-reveal
+              style="--reveal-delay: 180ms"
+              role="list"
+            >
+              {
+                solutions.map((item) => (
+                  <li class="flex items-start gap-3 border-b border-line py-4 text-[.95rem] leading-[1.65] text-paper-soft text-pretty">
+                    <span class="mt-[.15rem] inline-flex flex-none text-red">
+                      <Icon name="check" size={18} />
+                    </span>
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <ol role="list">
+            {
+              problems.map((problem, index) => (
+                <li
+                  class={`grid grid-cols-[44px_minmax(0,1fr)] items-baseline gap-x-4 border-b border-line py-[1.4rem] lg:grid-cols-[64px_minmax(0,1fr)] lg:gap-x-5 lg:py-[1.6rem] ${reveal}`}
+                  data-reveal
+                  style={`--reveal-delay: ${index * 90}ms`}
+                >
+                  <span
+                    class="font-serif text-[1.45rem] leading-[1.2] font-medium text-red italic lg:text-[1.7rem]"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p class="text-[1.05rem] leading-[1.5] font-medium tracking-[-.01em] text-paper text-pretty lg:text-[1.15rem]">
+                    {problem}
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="relative border-t border-line py-[clamp(4.5rem,9.5vw,8.75rem)]"
+      id="servicios-abogados"
+      aria-labelledby="servicios-abogados-title"
+    >
+      <div
+        class="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-(--gutter)"
+      >
+        <h2
+          class={`text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] font-light tracking-[-0.035em] text-balance ${reveal}`}
+          id="servicios-abogados-title"
+          data-reveal
+        >
+          <span class="block">Servicios para</span>
+          <span class="block font-serif font-medium text-red italic"
+            >abogados.</span
+          >
+        </h2>
+        <p
+          class={`mt-6 max-w-[46ch] text-[clamp(1rem,1.15vw,1.075rem)] leading-[1.7] text-muted text-pretty ${reveal}`}
+          data-reveal
+          style="--reveal-delay: 120ms"
+        >
+          Los mismos servicios del sitio, adaptados a lo que necesita un estudio
+          jurídico para conseguir clientes desde internet.
+        </p>
+
+        <ul
+          class="mt-10 grid grid-cols-1 border-t border-l border-line sm:grid-cols-2"
+          role="list"
+        >
+          {
+            services.map((service, index) => (
+              <li
+                class={`group/service border-r border-b border-line p-[clamp(1.25rem,2.4vw,1.75rem)] ${reveal}`}
+                data-reveal
+                style={`--reveal-delay: ${index * 90}ms`}
+              >
+                <span
+                  class="font-serif text-[1.45rem] leading-none font-medium text-red italic"
+                  aria-hidden="true"
+                >
+                  {service.number}
+                </span>
+                <h3 class="mt-[1.1rem] text-[clamp(1.1rem,1.35vw,1.22rem)] leading-[1.3] font-medium tracking-[-.01em] text-paper">
+                  {service.title}
+                </h3>
+                <p class="mt-[.65rem] max-w-[42ch] text-[.95rem] leading-[1.68] text-muted text-pretty">
+                  {service.description}
+                </p>
+                <a
+                  class="mt-4 inline-flex items-center gap-[.45rem] text-[.92rem] font-medium text-paper-soft transition-colors duration-300 hover:text-paper"
+                  href={service.href}
+                >
+                  Conocer más
+                  <span
+                    class="text-[#ccc] transition-transform duration-350 ease-out group-hover/service:translate-x-0.5"
+                    aria-hidden="true">→</span
+                  >
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class={`mt-10 ${reveal}`} data-reveal>
+          <a class={primaryBtn} href="/#contacto">
+            Hablemos de tu proyecto
+            <Icon
+              name="arrow-up-right"
+              class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+            />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>
