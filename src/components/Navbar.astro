@@ -8,12 +8,10 @@ const navLinks = [
   { label: "Servicios", href: withBase("/servicios") },
   { label: "Rubros", href: withBase("/rubros") },
   { label: "Trabajos", href: withBase("/portfolio") },
-  // { label: "Proceso", href: withBase("/#proceso") },
-  // { label: "Contacto", href: withBase("/#contacto") },
 ];
 
 const mobileLinks = [
-  { label: "Inicio", href: withBase("/#inicio") },
+  { label: "Inicio", href: withBase("/") },
   ...navLinks,
 ];
 ---
@@ -27,7 +25,7 @@ const mobileLinks = [
   >
     <a
       class="inline-flex items-baseline font-serif text-[1.45rem] leading-none font-semibold tracking-[-0.015em] whitespace-nowrap text-paper italic"
-      href={withBase("/#inicio")}
+      href={withBase("/")}
       aria-label="Tomás Silvetti — Inicio"
       >Silvetti Dev<span class="ml-[0.05em] not-italic text-red">. {"</>"}</span></a
     >
@@ -114,15 +112,6 @@ const mobileLinks = [
       </ul>
 
       <div class="mt-auto flex flex-col items-start gap-[.35rem] pt-9">
-        <a
-          class="group/sec inline-flex min-h-11 items-center gap-[.45rem] text-[.95rem] font-medium text-paper-soft transition-colors duration-300 hover:text-paper"
-          href={withBase("/#portfolio")}
-          >Ver portfolio<Icon
-            name="arrow-up-right"
-            size={16}
-            class="flex-none text-red transition-transform duration-350 ease-out group-hover/sec:translate-x-0.5 group-hover/sec:-translate-y-0.5"
-          /></a
-        >
         <a
           class="group/sec inline-flex min-h-11 items-center gap-[.45rem] text-[.95rem] font-medium text-paper-soft transition-colors duration-300 hover:text-paper"
           href={WHATSAPP_URL}

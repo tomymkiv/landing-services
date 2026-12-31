@@ -1,7 +1,6 @@
 ---
 import Icon from "./Icon.astro";
 import { services } from "../services";
-import { withBase } from "../paths";
 
 const reveal =
   "[html.js_&]:translate-y-[22px] [html.js_&]:transition-transform [html.js_&]:duration-900 [html.js_&]:ease-out [html.js_&]:delay-[var(--reveal-delay,0ms)] [html.js_&.is-visible]:translate-y-0";
@@ -76,7 +75,7 @@ services.map((ser) => {
               </p>
               <a
                 class="group/btn mt-5 inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.15rem] py-[.5rem] text-center font-sans text-[.84rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out"
-                href={withBase("/servicios")}
+                href={service.href}
               >
                 Conocer más
                 <Icon
