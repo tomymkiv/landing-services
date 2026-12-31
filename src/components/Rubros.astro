@@ -1,7 +1,7 @@
 ---
-import Icon from "./Icon.astro";
 import { rubros } from "../rubros";
 import { withBase } from "../paths";
+import { Image } from "astro:assets";
 
 interface Props {
   showHeading?: boolean;
@@ -39,43 +39,48 @@ const reveal =
       )
     }
 
-    <ul
-      class="grid grid-cols-1 border-t border-line lg:grid-cols-2"
-      role="list"
-    >
+    <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2" role="list">
       {
         rubros.map((rubro, index) => (
           <li
-            class={`border-b border-line py-[1.6rem] lg:py-[1.9rem] ${index % 2 === 0 ? "lg:border-r lg:border-line lg:pr-[clamp(1.5rem,2.8vw,2.75rem)]" : "lg:pl-[clamp(1.5rem,2.8vw,2.75rem)]"} ${reveal}`}
+            class={reveal}
             data-reveal
             style={`--reveal-delay: ${index * 90}ms`}
           >
-            <div class="grid grid-cols-[44px_minmax(0,1fr)] gap-x-4 lg:grid-cols-[64px_minmax(0,1fr)] lg:gap-x-5">
+            <a
+              class="group relative block aspect-[4/3] cursor-pointer overflow-hidden rounded-[14px] border border-line bg-ink-soft focus-visible:outline-offset-4"
+              href={withBase(`/rubros/${rubro.slug}`)}
+              aria-label={`Ver más sobre ${rubro.name}`}
+            >
+              <Image
+                src={rubro.image}
+                alt={rubro.imageAlt}
+                widths={[480, 800, 1080]}
+                sizes="(min-width: 640px) 50vw, 92vw"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                loading="lazy"
+                decoding="async"
+              />
               <span
-                class="pt-[.16rem] font-serif text-[1.45rem] leading-[1.2] font-medium text-red italic lg:text-[1.7rem]"
+                class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(11,10,10,0.75),rgba(11,10,10,0.1)_55%,transparent)]"
+                aria-hidden="true"
+              />
+              <span
+                class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(244,239,232,0.28),rgba(244,239,232,0.08))] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+                aria-hidden="true"
+              />
+              <span
+                class="absolute bottom-5 left-5 z-1 text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.1] font-semibold tracking-[-.02em] text-paper transition-opacity duration-300 ease-out group-hover:opacity-0"
+              >
+                {rubro.name}
+              </span>
+              <span
+                class="absolute bottom-5 left-5 z-1 inline-flex translate-y-1 items-center gap-1.5 text-[clamp(1.35rem,2.2vw,1.9rem)] leading-[1.1] font-semibold tracking-[-.02em] text-paper opacity-0 transition-[opacity,translate] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100"
                 aria-hidden="true"
               >
-                {String(index + 1).padStart(2, "0")}
+                Ver más
               </span>
-              <div>
-                <h3 class="text-[1.15rem] leading-[1.35] font-medium tracking-[-.01em] text-paper lg:text-[1.22rem]">
-                  {rubro.name}
-                </h3>
-                <p class="mt-[.45rem] max-w-[54ch] text-[.95rem] leading-[1.68] text-muted text-pretty">
-                  {rubro.description}
-                </p>
-                <a
-                  class="group/btn mt-5 inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.15rem] py-[.5rem] text-center font-sans text-[.84rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out"
-                  href={withBase(`/rubros/${rubro.slug}`)}
-                >
-                  Conocer más
-                  <Icon
-                    name="arrow-up-right"
-                    class="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-                  />
-                </a>
-              </div>
-            </div>
+            </a>
           </li>
         ))
       }
