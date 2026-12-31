@@ -4,6 +4,52 @@ import { ClientRouter } from "astro:transitions";
 import { withBase } from "../paths";
 import manropeLatin from "../assets/fonts/manrope-latin.woff2?url";
 import playfairItalicLatin from "../assets/fonts/playfair-display-italic-latin.woff2?url";
+import { EMAIL, WHATSAPP_NUMBER } from "../consts";
+import { services } from "../services";
+
+const siteUrl = "https://tomymkiv.github.io";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Silvetti Dev",
+  alternateName: "Tomás Silvetti",
+  url: siteUrl + withBase("/"),
+  description:
+    "Diseño y desarrollo de sitios web rápidos, claros y a medida para negocios, emprendedores y profesionales, con configuración de Google Business Profile y mantenimiento web.",
+  email: EMAIL,
+  telephone: `+${WHATSAPP_NUMBER}`,
+  areaServed: [
+    "Provincia de Buenos Aires",
+    "CABA",
+    "Córdoba",
+    "Mendoza",
+    "Santa Fe",
+  ].map((name) => ({ "@type": "AdministrativeArea", name })),
+  founder: {
+    "@type": "Person",
+    name: "Tomás Silvetti",
+    jobTitle: "Desarrollador web",
+  },
+  knowsAbout: [
+    "Diseño y desarrollo de páginas web",
+    "SEO on page y local",
+    "Google Business Profile",
+    "Mantenimiento web",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Servicios de desarrollo web",
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        description: service.description,
+        url: siteUrl + service.href,
+      },
+    })),
+  },
+};
 
 interface Props {
   title: string;
@@ -29,6 +75,7 @@ const { title, description } = Astro.props;
     <meta property="og:site_name" content="Tomás Silvetti" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <ClientRouter/>
     <link
