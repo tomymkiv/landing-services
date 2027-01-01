@@ -135,7 +135,7 @@ const channelArrow =
           class="grid gap-[1.15rem] rounded-[4px] border border-line bg-ink-soft p-[clamp(1.35rem,3vw,2.4rem)]"
           id="form"
         >
-          <input type="hidden" name="access_key" value="API_KEY_VALUE" />
+          <input type="hidden" name="access_key" value="e4c75f2c-2a24-4174-9813-6292a54c4b96" />
           <div class="grid gap-[1.15rem] tab:grid-cols-2 tab:gap-4">
             <div class="flex min-w-0 flex-col gap-2">
               <label
@@ -189,6 +189,7 @@ const channelArrow =
               required
             ></textarea>
           </div>
+          <div class="h-captcha" data-captcha="true"></div>
           <div class="mt-1 flex flex-wrap items-center gap-x-[1.35rem] gap-y-4">
             <button
               class="group/btn inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-[.6rem] rounded-full border border-transparent bg-red-strong px-[1.55rem] py-[.8rem] text-center font-sans text-[.9rem] leading-[1.2] font-semibold tracking-[.005em] whitespace-nowrap text-[#fffaf5] shadow-[0_14px_28px_-18px_rgba(0,0,0,0.85)] transition-[background-color,border-color,color,box-shadow,translate] duration-350 ease-out [-webkit-tap-highlight-color:transparent] hover:-translate-y-0.5 hover:bg-red-strong-hover hover:shadow-[0_18px_34px_-18px_rgba(0,0,0,0.9)] active:translate-y-0 [&_svg]:size-[1.05rem] [&_svg]:flex-none [&_svg]:transition-transform [&_svg]:duration-350 [&_svg]:ease-out tab:w-auto"
@@ -213,8 +214,7 @@ const channelArrow =
               .
             </p>
           </div>
-
-          <p
+        <p
             class="text-[.86rem] leading-[1.5] text-paper-soft text-pretty [&:not(:empty)]:border-t [&:not(:empty)]:border-line [&:not(:empty)]:pt-[.9rem]"
             role="status"
             aria-live="polite"
@@ -228,24 +228,25 @@ const channelArrow =
 </section>
 
 <script is:inline>
-  // const form = document.getElementById("form") as HTMLFormElement;
-  // const result = document.getElementById("result") as HTMLParagraphElement;
+  const form = document.getElementById("form");
+  const result = document.getElementById("result");
 
-  // form.addEventListener("submit", async (e) => {
-  //   e.preventDefault();
-  //   result.innerHTML = "Sending...";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    result.innerHTML = "Enviando...";
 
-  //   const response = await fetch("https://api.web3forms.com/submit", {
-  //     method: "POST",
-  //     body: new FormData(form),
-  //   });
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: new FormData(form),
+    });
 
-  //   const data = await response.json();
-  //   if (data.success) {
-  //     result.innerHTML = "Form Submitted Successfully";
-  //     form.reset();
-  //   } else {
-  //     result.innerHTML = data.message;
-  //   }
-  // });
+    const data = await response.json();
+    if (data.success) {
+      result.innerHTML = "¡El mensaje se envió correctamente!";
+      form.reset();
+    } else {
+      result.innerHTML = data.message;
+    }
+  });
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
